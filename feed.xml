@@ -5,8 +5,16 @@
     <link>https://koulaxizis.gr</link>
     <description>Τελευταίες ενημερώσεις από τον Χρήστο Κουλαξίζη</description>
     <language>el-gr</language>
-    <lastBuildDate>Mon, 30 Nov 2026 18:48:01 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:27:26 GMT</lastBuildDate>
     <atom:link href="https://koulaxizis.gr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Νέο orOS USB beta.12: τα laptop με δύο κάρτες γραφικών (Intel και NVIDIA) ξεκινο...</title>
+      <description>Νέο orOS USB beta.12: τα laptop με δύο κάρτες γραφικών (Intel και NVIDIA) ξεκινούν ξανά κανονικά, και ένας οδηγός γραφικών δεν μπορεί πια να κολλήσει την εκκίνηση. Όποιος έχει ήδη το orOS στο stick το παίρνει από το Σύστημα › Ενημέρωση συστήματος. https://useoros.online/download/</description>
+      <link>https://koulaxizis.gr/#updates</link>
+      <guid isPermaLink="false">https://koulaxizis.gr/update/2026-12-01T02%3A25%3A00|%CE%9D%CE%AD%CE%BF%20orOS%20USB%20beta.12%3A%20%CF%84%CE%B1%20laptop%20%CE%BC%CE%B5%20%CE%B4%CF%8D%CE%BF%20%CE%BA%CE%AC%CF%81%CF%84%CE%B5%CF%82%20%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8E%CE%BD%20(Intel%20%CE%BA%CE%B1%CE%B9%20NVIDIA)%20%CE%BE%CE%B5%CE%BA%CE%B9%CE%BD%CE%BF%CF%8D%CE%BD%20%CE%BE%CE%B1%CE%BD%CE%AC%20%CE%BA%CE%B1%CE%BD%CE%BF%CE%BD%CE%B9%CE%BA%CE%AC%2C%20%CE%BA%CE%B1%CE%B9%20%CE%AD%CE%BD%CE%B1%CF%82%20%CE%BF%CE%B4%CE%B7%CE%B3%CF%8C%CF%82%20%CE%B3%CF%81%CE%B1%CF%86%CE%B9%CE%BA%CF%8E%CE%BD%20%CE%B4%CE%B5%CE%BD%20%CE%BC%CF%80%CE%BF%CF%81%CE%B5%CE%AF%20%CF%80%CE%B9%CE%B1%20%CE%BD%CE%B1%20%CE%BA%CE%BF%CE%BB%CE%BB%CE%AE%CF%83%CE%B5%CE%B9%20%CF%84%CE%B7%CE%BD%20%CE%B5%CE%BA%CE%BA%CE%AF%CE%BD%CE%B7%CF%83%CE%B7.%20%CE%8C%CF%80%CE%BF%CE%B9%CE%BF%CF%82%20%CE%AD%CF%87%CE%B5%CE%B9%20%CE%AE%CE%B4%CE%B7%20%CF%84%CE%BF%20orOS%20%CF%83%CF%84%CE%BF%20stick%20%CF%84%CE%BF%20%CF%80%CE%B1%CE%AF%CF%81%CE%BD%CE%B5%CE%B9%20%CE%B1%CF%80%CF%8C%20%CF%84%CE%BF%20%CE%A3%CF%8D%CF%83%CF%84%CE%B7%CE%BC%CE%B1%20%E2%80%BA%20%CE%95%CE%BD%CE%B7%CE%BC%CE%AD%CF%81%CF%89%CF%83%CE%B7%20%CF%83%CF%85%CF%83%CF%84%CE%AE%CE%BC%CE%B1%CF%84%CE%BF%CF%82.%20https%3A%2F%2Fuseoros.online%2Fdownload%2F</guid>
+      <pubDate>Tue, 01 Dec 2026 02:25:00 GMT</pubDate>
+      <category>⛰️</category>
+    </item>
     <item>
       <title>Νέες beta εκδόσεις σε 50 plugins του Noxpress με το Core 1.6.2, για περισσότερη ...</title>
       <description>Νέες beta εκδόσεις σε 50 plugins του Noxpress με το Core 1.6.2, για περισσότερη ασφάλεια: τα plugins συνδέονται μόνο με δημόσιες διευθύνσεις που έχουν ελεγχθεί, και μετά από ανακατεύθυνση. Πιο ασφαλή έγιναν και το Site Bridge και το Book Feed. https://noxpress.tech</description>
