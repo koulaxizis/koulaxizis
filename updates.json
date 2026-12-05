@@ -1,6 +1,30 @@
 {
   "updates": [
     {
+      "date": "2026-12-05T19:42:00",
+      "displayDate": "5 Δεκεμβρίου 2026, 19:42",
+      "content": "Η εφαρμογή Waymark 0.1.2 για Android φέρνει χρονόμετρο ομιλίας, την τρέχουσα και την επόμενη διαφάνεια με σημειώσεις ομιλητή, και σύνδεση του κινητού μέσω relay. Διαθέσιμη από το αποθετήριο εφαρμογών του orOS. https://waymarked.site",
+      "tags": [
+        "🧭"
+      ]
+    },
+    {
+      "date": "2026-12-05T19:32:00",
+      "displayDate": "5 Δεκεμβρίου 2026, 19:32",
+      "content": "Η Μουσική του orOS γίνεται ένα σημείο για όλα: Ραδιόφωνο και Podcasts σε καρτέλες, YouTube, Spotify, Deezer, Mixcloud, Plex, DLNA και CD ήχου, ταχύτητα αναπαραγωγής, ισοσταθμιστής, ξύπνημα με μουσική και ListenBrainz. https://useoros.online",
+      "tags": [
+        "⛰️"
+      ]
+    },
+    {
+      "date": "2026-12-05T17:33:00",
+      "displayDate": "5 Δεκεμβρίου 2026, 17:33",
+      "content": "Τα Assisted EQ, Comp, Reverb και Delay του NULL JSFX βγαίνουν από τη beta: είναι πλέον σταθερά, με τον ίδιο ήχο και τα ίδια presets. https://nulljsfx.tech",
+      "tags": [
+        "🎚️"
+      ]
+    },
+    {
       "date": "2026-12-04T20:14:00",
       "displayDate": "4 Δεκεμβρίου 2026, 20:14",
       "content": "Παρουσίαση βιβλίου την Πέμπτη 10 Δεκεμβρίου στις 19:00, στο HERA HOTEL ATHENS: το «Άνθρωποι που αξίζει να περιμένεις» του Βασίλη Τσεβά, το νέο μας μυθιστόρημα. Σας περιμένουμε! https://glarolykoi.net/product/anthropoi-poy-axizei-na-perimeneis/",
