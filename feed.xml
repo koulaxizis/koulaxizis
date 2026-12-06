@@ -5,8 +5,16 @@
     <link>https://koulaxizis.gr</link>
     <description>Τελευταίες ενημερώσεις από τον Χρήστο Κουλαξίζη</description>
     <language>el-gr</language>
-    <lastBuildDate>Sat, 05 Dec 2026 18:53:12 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 20:15:14 GMT</lastBuildDate>
     <atom:link href="https://koulaxizis.gr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Νέα στη Μουσική του orOS: στο Android μία εφαρμογή αντί για τρεις, μία μπάρα ανα...</title>
+      <description>Νέα στη Μουσική του orOS: στο Android μία εφαρμογή αντί για τρεις, μία μπάρα αναπαραγωγής και ένας χρονοδιακόπτης ύπνου για όλα, και στο εγκατεστημένο orOS ό,τι παίζει στο εικονίδιο της γραμμής εργασιών και ισοσταθμιστής για το Ραδιόφωνο. https://useoros.online</description>
+      <link>https://koulaxizis.gr/#updates</link>
+      <guid isPermaLink="false">https://koulaxizis.gr/update/2026-12-06T20%3A10%3A00|%CE%9D%CE%AD%CE%B1%20%CF%83%CF%84%CE%B7%20%CE%9C%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE%20%CF%84%CE%BF%CF%85%20orOS%3A%20%CF%83%CF%84%CE%BF%20Android%20%CE%BC%CE%AF%CE%B1%20%CE%B5%CF%86%CE%B1%CF%81%CE%BC%CE%BF%CE%B3%CE%AE%20%CE%B1%CE%BD%CF%84%CE%AF%20%CE%B3%CE%B9%CE%B1%20%CF%84%CF%81%CE%B5%CE%B9%CF%82%2C%20%CE%BC%CE%AF%CE%B1%20%CE%BC%CF%80%CE%AC%CF%81%CE%B1%20%CE%B1%CE%BD%CE%B1%CF%80%CE%B1%CF%81%CE%B1%CE%B3%CF%89%CE%B3%CE%AE%CF%82%20%CE%BA%CE%B1%CE%B9%20%CE%AD%CE%BD%CE%B1%CF%82%20%CF%87%CF%81%CE%BF%CE%BD%CE%BF%CE%B4%CE%B9%CE%B1%CE%BA%CF%8C%CF%80%CF%84%CE%B7%CF%82%20%CF%8D%CF%80%CE%BD%CE%BF%CF%85%20%CE%B3%CE%B9%CE%B1%20%CF%8C%CE%BB%CE%B1%2C%20%CE%BA%CE%B1%CE%B9%20%CF%83%CF%84%CE%BF%20%CE%B5%CE%B3%CE%BA%CE%B1%CF%84%CE%B5%CF%83%CF%84%CE%B7%CE%BC%CE%AD%CE%BD%CE%BF%20orOS%20%CF%8C%2C%CF%84%CE%B9%20%CF%80%CE%B1%CE%AF%CE%B6%CE%B5%CE%B9%20%CF%83%CF%84%CE%BF%20%CE%B5%CE%B9%CE%BA%CE%BF%CE%BD%CE%AF%CE%B4%CE%B9%CE%BF%20%CF%84%CE%B7%CF%82%20%CE%B3%CF%81%CE%B1%CE%BC%CE%BC%CE%AE%CF%82%20%CE%B5%CF%81%CE%B3%CE%B1%CF%83%CE%B9%CF%8E%CE%BD%20%CE%BA%CE%B1%CE%B9%20%CE%B9%CF%83%CE%BF%CF%83%CF%84%CE%B1%CE%B8%CE%BC%CE%B9%CF%83%CF%84%CE%AE%CF%82%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%BF%20%CE%A1%CE%B1%CE%B4%CE%B9%CF%8C%CF%86%CF%89%CE%BD%CE%BF.%20https%3A%2F%2Fuseoros.online</guid>
+      <pubDate>Sun, 06 Dec 2026 20:10:00 GMT</pubDate>
+      <category>⛰️</category>
+    </item>
     <item>
       <title>Η εφαρμογή Waymark 0.1.2 για Android φέρνει χρονόμετρο ομιλίας, την τρέχουσα και...</title>
       <description>Η εφαρμογή Waymark 0.1.2 για Android φέρνει χρονόμετρο ομιλίας, την τρέχουσα και την επόμενη διαφάνεια με σημειώσεις ομιλητή, και σύνδεση του κινητού μέσω relay. Διαθέσιμη από το αποθετήριο εφαρμογών του orOS. https://waymarked.site</description>
@@ -30,6 +38,14 @@
       <guid isPermaLink="false">https://koulaxizis.gr/update/2026-12-05T17%3A33%3A00|%CE%A4%CE%B1%20Assisted%20EQ%2C%20Comp%2C%20Reverb%20%CE%BA%CE%B1%CE%B9%20Delay%20%CF%84%CE%BF%CF%85%20NULL%20JSFX%20%CE%B2%CE%B3%CE%B1%CE%AF%CE%BD%CE%BF%CF%85%CE%BD%20%CE%B1%CF%80%CF%8C%20%CF%84%CE%B7%20beta%3A%20%CE%B5%CE%AF%CE%BD%CE%B1%CE%B9%20%CF%80%CE%BB%CE%AD%CE%BF%CE%BD%20%CF%83%CF%84%CE%B1%CE%B8%CE%B5%CF%81%CE%AC%2C%20%CE%BC%CE%B5%20%CF%84%CE%BF%CE%BD%20%CE%AF%CE%B4%CE%B9%CE%BF%20%CE%AE%CF%87%CE%BF%20%CE%BA%CE%B1%CE%B9%20%CF%84%CE%B1%20%CE%AF%CE%B4%CE%B9%CE%B1%20presets.%20https%3A%2F%2Fnulljsfx.tech</guid>
       <pubDate>Sat, 05 Dec 2026 17:33:00 GMT</pubDate>
       <category>🎚️</category>
+    </item>
+    <item>
+      <title>Νέα βίντεο αυτή την εβδομάδα στο YouTube και στο TikTok μας: το trailer για το «...</title>
+      <description>Νέα βίντεο αυτή την εβδομάδα στο YouTube και στο TikTok μας: το trailer για το «Άνθρωποι που αξίζει να περιμένεις» του Βασίλη Τσεβά, απόσπασμα από τον «Ψίθυρο», το trailer για το «Τα χέρια μου» της Nicky Andrews και ο «Οδοιπόρος». https://www.youtube.com/@glarolykoi</description>
+      <link>https://koulaxizis.gr/#updates</link>
+      <guid isPermaLink="false">https://koulaxizis.gr/update/2026-12-05T13%3A01%3A00|%CE%9D%CE%AD%CE%B1%20%CE%B2%CE%AF%CE%BD%CF%84%CE%B5%CE%BF%20%CE%B1%CF%85%CF%84%CE%AE%20%CF%84%CE%B7%CE%BD%20%CE%B5%CE%B2%CE%B4%CE%BF%CE%BC%CE%AC%CE%B4%CE%B1%20%CF%83%CF%84%CE%BF%20YouTube%20%CE%BA%CE%B1%CE%B9%20%CF%83%CF%84%CE%BF%20TikTok%20%CE%BC%CE%B1%CF%82%3A%20%CF%84%CE%BF%20trailer%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%BF%20%C2%AB%CE%86%CE%BD%CE%B8%CF%81%CF%89%CF%80%CE%BF%CE%B9%20%CF%80%CE%BF%CF%85%20%CE%B1%CE%BE%CE%AF%CE%B6%CE%B5%CE%B9%20%CE%BD%CE%B1%20%CF%80%CE%B5%CF%81%CE%B9%CE%BC%CE%AD%CE%BD%CE%B5%CE%B9%CF%82%C2%BB%20%CF%84%CE%BF%CF%85%20%CE%92%CE%B1%CF%83%CE%AF%CE%BB%CE%B7%20%CE%A4%CF%83%CE%B5%CE%B2%CE%AC%2C%20%CE%B1%CF%80%CF%8C%CF%83%CF%80%CE%B1%CF%83%CE%BC%CE%B1%20%CE%B1%CF%80%CF%8C%20%CF%84%CE%BF%CE%BD%20%C2%AB%CE%A8%CE%AF%CE%B8%CF%85%CF%81%CE%BF%C2%BB%2C%20%CF%84%CE%BF%20trailer%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%BF%20%C2%AB%CE%A4%CE%B1%20%CF%87%CE%AD%CF%81%CE%B9%CE%B1%20%CE%BC%CE%BF%CF%85%C2%BB%20%CF%84%CE%B7%CF%82%20Nicky%20Andrews%20%CE%BA%CE%B1%CE%B9%20%CE%BF%20%C2%AB%CE%9F%CE%B4%CE%BF%CE%B9%CF%80%CF%8C%CF%81%CE%BF%CF%82%C2%BB.%20https%3A%2F%2Fwww.youtube.com%2F%40glarolykoi</guid>
+      <pubDate>Sat, 05 Dec 2026 13:01:00 GMT</pubDate>
+      <category>📚</category>
     </item>
     <item>
       <title>Παρουσίαση βιβλίου την Πέμπτη 10 Δεκεμβρίου στις 19:00, στο HERA HOTEL ATHENS: τ...</title>
