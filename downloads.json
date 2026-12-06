@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "source": "GitHub Releases (asset download_count)",
   "projects": {
     "nulljsfx": {
       "name": "NULL JSFX",
       "repo": "koulaxizis/null-jsfx",
-      "downloads": 8657,
+      "downloads": 9129,
       "releases": 23
     },
     "noxpress": {
       "name": "Noxpress",
       "repo": "koulaxizis/noxpress",
-      "downloads": 2412,
-      "releases": 756
+      "downloads": 2493,
+      "releases": 760
     }
   },
   "android": {
-    "manager": 338,
-    "all": 1625,
+    "manager": 386,
+    "all": 1791,
     "via": 291
   }
 }
