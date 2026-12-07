@@ -1,6 +1,30 @@
 {
   "updates": [
     {
+      "date": "2026-12-07T20:31:00",
+      "displayDate": "7 Δεκεμβρίου 2026, 20:31",
+      "content": "Το orOS 10 φέρνει στο Layout μικρότερα PDF: εσύ ορίζεις ανάλυση και ποιότητα εικόνων, ένα PDF για το web βγαίνει όσο μικρό χρειάζεται (1 έως 20 MB), και τα έγγραφα μπαίνουν σε φακέλους, με κάθε βιβλίο μαζί με το εξώφυλλο και το e-book του. https://useoros.online",
+      "tags": [
+        "⛰️"
+      ]
+    },
+    {
+      "date": "2026-12-07T15:50:00",
+      "displayDate": "7 Δεκεμβρίου 2026, 15:50",
+      "content": "Το Studio του orOS γίνεται πλήρες DAW: μίκτης, sends, αυτοματισμοί, piano roll, takes και comping, sidechain, ουρά εξαγωγών, spectral editing, Freeze, πλήκτρα όπως στο REAPER, και ανοίγει projects του REAPER (.rpp). https://useoros.online",
+      "tags": [
+        "⛰️"
+      ]
+    },
+    {
+      "date": "2026-12-07T14:49:00",
+      "displayDate": "7 Δεκεμβρίου 2026, 14:49",
+      "content": "Το πρόσθετο του orOS για τον browser (2.4.0) δείχνει πλέον και αντιγράφει όνομα χρήστη, κωδικό και κωδικό 2FA εκεί που ένα site δεν αφήνει τη συμπλήρωση. Ο κωδικός σβήνει από το πρόχειρο σε 30 δευτερόλεπτα. https://useoros.online",
+      "tags": [
+        "⛰️"
+      ]
+    },
+    {
       "date": "2026-12-07T14:39:00",
       "displayDate": "7 Δεκεμβρίου 2026, 14:39",
       "content": "Νέο δωρεάν θέμα για το REAPER 7: το orOS Studio 2.0.1 με την παλέτα του orOS Studio, επίπεδα χειριστήρια, αντίθεση WCAG AA και διατάξεις για κανάλια, μίκτη και transport. Για Windows, macOS και Linux. https://github.com/koulaxizis/reaper/tree/master/Themes/orOS%20Studio",
