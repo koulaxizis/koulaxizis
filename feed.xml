@@ -5,8 +5,17 @@
     <link>https://koulaxizis.gr</link>
     <description>Τελευταίες ενημερώσεις από τον Χρήστο Κουλαξίζη</description>
     <language>el-gr</language>
-    <lastBuildDate>Sun, 06 Dec 2026 20:15:14 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 13:11:41 GMT</lastBuildDate>
     <atom:link href="https://koulaxizis.gr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Νέο δωρεάν θέμα για το REAPER 7: το orOS Studio 2.0.1 με την παλέτα του orOS Stu...</title>
+      <description>Νέο δωρεάν θέμα για το REAPER 7: το orOS Studio 2.0.1 με την παλέτα του orOS Studio, επίπεδα χειριστήρια, αντίθεση WCAG AA και διατάξεις για κανάλια, μίκτη και transport. Για Windows, macOS και Linux. https://github.com/koulaxizis/reaper/tree/master/Themes/orOS%20Studio</description>
+      <link>https://koulaxizis.gr/#updates</link>
+      <guid isPermaLink="false">https://koulaxizis.gr/update/2026-12-07T14%3A39%3A00|%CE%9D%CE%AD%CE%BF%20%CE%B4%CF%89%CF%81%CE%B5%CE%AC%CE%BD%20%CE%B8%CE%AD%CE%BC%CE%B1%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%BF%20REAPER%207%3A%20%CF%84%CE%BF%20orOS%20Studio%202.0.1%20%CE%BC%CE%B5%20%CF%84%CE%B7%CE%BD%20%CF%80%CE%B1%CE%BB%CE%AD%CF%84%CE%B1%20%CF%84%CE%BF%CF%85%20orOS%20Studio%2C%20%CE%B5%CF%80%CE%AF%CF%80%CE%B5%CE%B4%CE%B1%20%CF%87%CE%B5%CE%B9%CF%81%CE%B9%CF%83%CF%84%CE%AE%CF%81%CE%B9%CE%B1%2C%20%CE%B1%CE%BD%CF%84%CE%AF%CE%B8%CE%B5%CF%83%CE%B7%20WCAG%20AA%20%CE%BA%CE%B1%CE%B9%20%CE%B4%CE%B9%CE%B1%CF%84%CE%AC%CE%BE%CE%B5%CE%B9%CF%82%20%CE%B3%CE%B9%CE%B1%20%CE%BA%CE%B1%CE%BD%CE%AC%CE%BB%CE%B9%CE%B1%2C%20%CE%BC%CE%AF%CE%BA%CF%84%CE%B7%20%CE%BA%CE%B1%CE%B9%20transport.%20%CE%93%CE%B9%CE%B1%20Windows%2C%20macOS%20%CE%BA%CE%B1%CE%B9%20Linux.%20https%3A%2F%2Fgithub.com%2Fkoulaxizis%2Freaper%2Ftree%2Fmaster%2FThemes%2ForOS%2520Studio</guid>
+      <pubDate>Mon, 07 Dec 2026 14:39:00 GMT</pubDate>
+      <category>⛰️</category>
+      <category>👤</category>
+    </item>
     <item>
       <title>Νέα στη Μουσική του orOS: στο Android μία εφαρμογή αντί για τρεις, μία μπάρα ανα...</title>
       <description>Νέα στη Μουσική του orOS: στο Android μία εφαρμογή αντί για τρεις, μία μπάρα αναπαραγωγής και ένας χρονοδιακόπτης ύπνου για όλα, και στο εγκατεστημένο orOS ό,τι παίζει στο εικονίδιο της γραμμής εργασιών και ισοσταθμιστής για το Ραδιόφωνο. https://useoros.online</description>
