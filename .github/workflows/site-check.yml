@@ -1,0 +1,97 @@
+# Weekly site check for koulaxizis.gr: HTTPS, TLS certificate, links, GitHub Pages deploy.
+# Runs without any AI model. On failure it opens (or comments on) an issue labelled
+# "site-check", so the owner gets a GitHub notification. Read-only for the site.
+# The Friday broken-links routine reads this workflow's latest run instead of repeating
+# these checks (token-savings proposal 7, approved by Chris 2026-12-07).
+name: Site check
+
+on:
+  schedule:
+    - cron: "23 5 * * 4"   # Thursdays 05:23 UTC (07:23 Athens), the day before the links routine
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pages: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Run checks
+        id: checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          fails=0
+          report=report.md
+          echo "## Site check $(date -u +%Y-%m-%d)" > "$report"
+          ok()   { echo "- ✅ $*" >> "$report"; }
+          warn() { echo "- ⚠️ $*" >> "$report"; }
+          bad()  { echo "- ❌ $*" >> "$report"; fails=$((fails+1)); }
+
+          host=$(tr -d '[:space:]' < CNAME)
+          [ "$host" = "koulaxizis.gr" ] && ok "CNAME: $host" || bad "CNAME is '$host', expected koulaxizis.gr"
+
+          for path in / /card/ /support/ /work-with-me/ /privacy/ /updates.json /feed.xml; do
+            code=$(curl -s -o /dev/null -L --max-time 20 -w '%{http_code}' "https://$host$path")
+            [ "$code" = "200" ] && ok "https://$host$path → $code" || bad "https://$host$path → $code"
+          done
+          code=$(curl -s -o /dev/null -L --max-time 20 -w '%{http_code}' "https://www.$host/")
+          [ "$code" = "200" ] && ok "https://www.$host/ → $code" || bad "https://www.$host/ → $code"
+
+          code=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' "https://$host/this-page-does-not-exist")
+          [ "$code" = "404" ] && ok "404 page → $code" || warn "404 page → $code"
+
+          end=$(echo | openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          if [ -n "$end" ]; then
+            days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+            [ "$days" -ge 21 ] && ok "TLS certificate: $days days left" || bad "TLS certificate: only $days days left ($end)"
+          else
+            bad "TLS certificate could not be read"
+          fi
+
+          build=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" --jq '.status + " " + .created_at' 2>/dev/null || echo "unknown")
+          case "$build" in built*) ok "Pages deploy: $build";; building*|queued*|unknown) warn "Pages deploy: $build (not finished or unreadable)";; *) bad "Pages deploy: $build";; esac
+
+          files=$(ls index.html card/index.html support/index.html work-with-me/index.html privacy/index.html 2>/dev/null)
+          grep -ohE 'href="https?://[^"]+"' $files | sed -E 's/^href="|"$//g' | sort -u | while read -r link; do
+            code=$(curl -s -o /dev/null -L --max-time 20 -A "Mozilla/5.0 (site-check)" -w '%{http_code}' "$link")
+            case "$code" in
+              2??|3??) echo "OK $code $link" ;;
+              404|410|000|5??) echo "BAD $code $link" ;;
+              *) echo "WARN $code $link (the site may block bots)" ;;
+            esac
+          done > links.txt
+          while read -r st code link; do
+            case "$st" in OK) ok "$code $link";; BAD) bad "$code $link";; *) warn "$code $link";; esac
+          done < links.txt
+
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          echo "fails=$fails" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update issue on failure
+        if: steps.checks.outputs.fails != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create site-check --color B60205 --description "Automatic weekly site check" 2>/dev/null || true
+          num=$(gh issue list --label site-check --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file report.md
+          else
+            gh issue create --title "Site check failed" --label site-check --body-file report.md
+          fi
+
+      - name: Fail the run
+        if: steps.checks.outputs.fails != '0'
+        run: exit 1
