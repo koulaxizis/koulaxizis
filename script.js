@@ -733,7 +733,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 document.addEventListener('DOMContentLoaded', async () => {
     const cards = document.querySelectorAll('[data-repo]');
     const nums = document.querySelectorAll('[data-repo-num]');
-    if (!cards.length && !nums.length) return;
+    if (!cards.length && !nums.length && !document.querySelector('[data-version], [data-oss-totals]')) return;
     const label = (el, n) => {
         if (el && el.dataset.one && el.dataset.many) el.textContent = n === 1 ? el.dataset.one : el.dataset.many;
     };
@@ -760,6 +760,36 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
             card.hidden = !any;
         });
+        // Latest version line on the project cards (OSS-VER): "Έκδοση X · πριν
+        // από N μέρες" or "Ενημέρωση ..." when there is no version.
+        document.querySelectorAll('[data-version]').forEach((line) => {
+            const repo = repos[line.dataset.version];
+            if (!repo || !/^\d{4}-\d{2}-\d{2}$/.test(repo.date || '')) return;
+            const textEl = line.querySelector('.version-text');
+            if (!textEl) return;
+            const [y, m, d] = repo.date.split('-').map(Number);
+            const now = new Date();
+            const days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 86400000);
+            let when;
+            if (days <= 0) when = 'σήμερα';
+            else if (days === 1) when = 'χθες';
+            else if (days <= 30) when = 'πριν από ' + days + ' μέρες';
+            else when = String(d).padStart(2, '0') + '/' + String(m).padStart(2, '0') + '/' + y;
+            textEl.textContent = repo.version ? 'Έκδοση ' + repo.version + ' · ' + when : 'Ενημέρωση ' + when;
+        });
+
+        // Totals above the Open source cards: downloads of the counted projects
+        // and stars of the four project repositories.
+        const totals = document.querySelector('[data-oss-totals]');
+        if (totals) {
+            const dl = Object.values(data.projects || {}).reduce((sum, p) => sum + (Number.isFinite(p.downloads) ? p.downloads : 0), 0);
+            const stars = ['oros', 'nulljsfx', 'noxpress', 'waymark'].reduce((sum, k) => sum + (repos[k] && Number.isFinite(repos[k].stars) ? repos[k].stars : 0), 0);
+            const dlEl = totals.querySelector('.oss-downloads');
+            const starsEl = totals.querySelector('.oss-stars');
+            if (dlEl && dl > 0) dlEl.textContent = dl.toLocaleString('el-GR');
+            if (starsEl) starsEl.textContent = stars.toLocaleString('el-GR');
+        }
+
         nums.forEach((el) => {
             const [key, field] = el.dataset.repoNum.split('.');
             const n = repos[key] && repos[key][field];

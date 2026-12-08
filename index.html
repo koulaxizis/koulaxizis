@@ -254,6 +254,12 @@
         <h1 itemprop="name">Χρήστος Κουλαξίζης</h1>
         <p class="subtitle" itemprop="jobTitle">Συγγραφέας&nbsp;· Μουσικός&nbsp;· Εκδότης&nbsp;· Παραγωγός&nbsp;· Ηχολήπτης&nbsp;· Σχεδιαστής ιστοσελίδων &amp; web εφαρμογών</p>
         <p class="tagline" lang="en">Netizen · Open-Sourcerer · Creative Commoner · AI Tamer</p>
+        <div class="project-chips" role="navigation" aria-label="Τα projects μου">
+            <a href="#project-oros">⛰️ orOS</a>
+            <a href="#project-nulljsfx">🎚️ NULL JSFX</a>
+            <a href="#project-noxpress">🌙 Noxpress</a>
+            <a href="#project-waymark">🧭 Waymark</a>
+        </div>
     </header>
 	    <main id="main-content">
         <!-- Navigation Menu with Hamburger Support -->
@@ -266,6 +272,7 @@
                     <ul>
                         <!-- Group 1: Basic Profile -->
                         <li><a href="#about">Σχετικά</a></li>
+                        <li><a href="#open-source">Open source</a></li>
                         <li><a href="#koulaxizis-apps">Εφαρμογές</a></li>
                         
 						<li class="nav-separator" aria-hidden="true">|</li> 
@@ -288,6 +295,8 @@
                         
                         <!-- Group 3: Contact -->
                         <li><a href="#contact">Επικοινωνία</a></li>
+                        <li><a href="/support/">Στήριξη</a></li>
+                        <li><a href="/work-with-me/">Συνεργασία</a></li>
                     </ul>
                 </div>
 
@@ -296,6 +305,7 @@
                     <ul>
                         <!-- Group 1 -->
                         <li role="none"><a href="#about" role="menuitem">Σχετικά</a></li>
+                        <li role="none"><a href="#open-source" role="menuitem">Open source</a></li>
                         <li role="none"><a href="#koulaxizis-apps" role="menuitem">Εφαρμογές</a></li>
                         
 						<li class="nav-separator" style="text-align:center; padding: 0.5rem;" aria-hidden="true">—</li>
@@ -312,6 +322,8 @@
                         <li class="nav-separator" style="text-align:center; padding: 0.5rem;" aria-hidden="true">—</li>
                         <!-- Group 3 -->
                         <li role="none"><a href="#contact" role="menuitem">Επικοινωνία</a></li>
+                        <li role="none"><a href="/support/" role="menuitem">Στήριξη</a></li>
+                        <li role="none"><a href="/work-with-me/" role="menuitem">Συνεργασία</a></li>
                     </ul>
                 </div>
             </div>
@@ -322,6 +334,111 @@
                 <section id="about" aria-labelledby="about-heading" itemscope itemtype="https://schema.org/WebPageElement">
                     <h2 id="about-heading" itemprop="name">Σχετικά</h2>
                     <p itemprop="description">Γεννήθηκα στην Αθήνα τον Φεβρουάριο του 1984. Εργάζομαι ως ηχολήπτης, είμαι ο δημιουργός των <a href="https://glarolykoi.net" target="_blank" rel="noopener noreferrer">Ανεξάρτητες Εκδόσεις Γλαρόλυκοι</a> και δηλώνω -αυθαίρετα- συγγραφέας και χομπίστας μουσικός. Είμαι υποστηρικτής της ανοικτής κουλτούρας και των ελεύθερων αδειών χρήσης, καθώς και αρωγός σε δράσεις για την προώθηση των τεχνών και του πολιτισμού. Στον ελεύθερο χρόνο μου σχεδιάζω ιστοσελίδες και διάφορες χρήσιμες (ή όχι και τόσο χρήσιμες) εφαρμογές. Φτιάχνω και τέσσερα δωρεάν projects ανοικτού κώδικα: το <a href="https://useoros.online" target="_blank" rel="noopener noreferrer">orOS</a>, ένα λειτουργικό σύστημα στον browser, τα <a href="https://nulljsfx.tech" target="_blank" rel="noopener noreferrer">NULL JSFX</a>, πρόσθετα ήχου για μίξη, το <a href="https://noxpress.tech" target="_blank" rel="noopener noreferrer">Noxpress</a>, plugins για WordPress και WooCommerce, και το <a href="https://waymarked.site" target="_blank" rel="noopener noreferrer">Waymark</a>, εργαλεία για ηχοληψία και συνέδρια, που είναι ακόμα σε ανάπτυξη.</p>
+                </section>
+
+                <!-- Open source: the four free MIT projects -->
+                <section id="open-source" aria-labelledby="open-source-heading">
+                    <h2 id="open-source-heading">Open source</h2>
+                    <p class="oss-intro">Τέσσερα δωρεάν projects ανοικτού κώδικα (MIT), χωρίς διαφημίσεις και χωρίς tracking.</p>
+                    <p class="oss-totals" data-oss-totals>
+                        <span><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#cubes"></use></svg> <strong>4</strong> projects</span>
+                        <span><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#download"></use></svg> <strong class="oss-downloads">13.253</strong> λήψεις στο GitHub</span>
+                        <span><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#star"></use></svg> <strong class="oss-stars">15</strong> stars</span>
+                    </p>
+                    <ul class="portfolio-list">
+                <!-- orOS -->
+                <li class="portfolio-item" id="project-oros">
+                    <a href="https://useoros.online" target="_blank" rel="noopener noreferrer" class="no-underline-link">
+                        <span class="project-name"><svg class="icon" viewBox="0 0 640 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#laptop-code"></use></svg> orOS</span>
+                    </a>
+                    <span class="project-desc">Στατικό λειτουργικό σύστημα στον browser. Δουλεύει και χωρίς internet και τα δεδομένα μένουν στη συσκευή σου.</span>
+                    <span class="project-version" data-version="oros" title="Ενημερώνεται καθημερινά από το GitHub">
+                        <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-branch"></use></svg> <span class="version-text">Έκδοση 10.07.00 · 08/12/2026</span>
+                    </span>
+                    <a class="project-repo-stats no-underline-link" data-repo="oros" href="https://github.com/koulaxizis/oros" target="_blank" rel="noopener noreferrer" title="Stars και forks στο GitHub, ενημερώνεται καθημερινά">
+                        <span class="repo-stat" data-stat="stars"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#star"></use></svg> <span class="repo-number">1</span> <span class="repo-label" data-one="star" data-many="stars">star</span></span>
+                        <span class="repo-stat" data-stat="forks" hidden><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-fork"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="fork" data-many="forks">forks</span></span>
+                        <span class="repo-where">στο GitHub</span>
+                    </a>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Open Source</span>
+                        <span class="tech-badge">Privacy-First</span>
+                        <span class="tech-badge">PWA</span>
+                        <span class="tech-badge">Android (F-Droid)</span>
+                    </div>
+                </li>
+                <!-- NULL JSFX - Audio plugins -->
+                <li class="portfolio-item" id="project-nulljsfx">
+                    <a href="https://nulljsfx.tech" target="_blank" rel="noopener noreferrer" class="no-underline-link">
+                        <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#sliders"></use></svg> NULL JSFX</span>
+                    </a>
+                    <span class="project-desc">Δωρεάν πρόσθετα ήχου για μίξη, για το Reaper και κάθε DAW.</span>
+                    <span class="project-version" data-version="nulljsfx" title="Ενημερώνεται καθημερινά από το GitHub">
+                        <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-branch"></use></svg> <span class="version-text">Έκδοση 4.2.2 · 30/11/2026</span>
+                    </span>
+                    <span class="project-downloads" data-downloads="nulljsfx" title="Λήψεις από τα GitHub Releases, ενημερώνεται καθημερινά">
+                        <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#download"></use></svg> <span class="downloads-number">10.548</span> λήψεις στο GitHub <span class="downloads-date">· 08/12/2026</span>
+                    </span>
+                    <a class="project-repo-stats no-underline-link" data-repo="nulljsfx" href="https://github.com/koulaxizis/null-jsfx" target="_blank" rel="noopener noreferrer" title="Stars και forks στο GitHub, ενημερώνεται καθημερινά">
+                        <span class="repo-stat" data-stat="stars"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#star"></use></svg> <span class="repo-number">14</span> <span class="repo-label" data-one="star" data-many="stars">stars</span></span>
+                        <span class="repo-stat" data-stat="forks" hidden><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-fork"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="fork" data-many="forks">forks</span></span>
+                        <span class="repo-where">στο GitHub</span>
+                    </a>
+                    <div class="tech-badges">
+                        <span class="tech-badge">JSFX</span>
+                        <span class="tech-badge">VST3 / CLAP</span>
+                        <span class="tech-badge">LV2</span>
+                        <span class="tech-badge">Open Source</span>
+                    </div>
+                </li>
+                <!-- noxpress - WordPress Plugin Ecosystem -->
+                <li class="portfolio-item" id="project-noxpress">
+                    <a href="https://noxpress.tech" target="_blank" rel="noopener noreferrer" class="no-underline-link">
+                        <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#brand-wordpress"></use></svg> Noxpress</span>
+                    </a>
+                    <span class="project-desc">Οικοσύστημα WordPress & WooCommerce plugins.</span>
+                    <span class="project-version" data-version="noxpress" title="Ενημερώνεται καθημερινά από το GitHub">
+                        <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-branch"></use></svg> <span class="version-text">Ενημέρωση 07/12/2026</span>
+                    </span>
+                    <span class="project-downloads" data-downloads="noxpress" title="Λήψεις από τα GitHub Releases, ενημερώνεται καθημερινά">
+                        <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#download"></use></svg> <span class="downloads-number">2.501</span> λήψεις στο GitHub <span class="downloads-date">· 08/12/2026</span>
+                    </span>
+                    <a class="project-repo-stats no-underline-link" data-repo="noxpress" href="https://github.com/koulaxizis/noxpress" target="_blank" rel="noopener noreferrer" title="Stars και forks στο GitHub, ενημερώνεται καθημερινά" hidden>
+                        <span class="repo-stat" data-stat="stars" hidden><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#star"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="star" data-many="stars">stars</span></span>
+                        <span class="repo-stat" data-stat="forks" hidden><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-fork"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="fork" data-many="forks">forks</span></span>
+                        <span class="repo-where">στο GitHub</span>
+                    </a>
+                    <div class="tech-badges">
+                        <span class="tech-badge">WordPress</span>
+                        <span class="tech-badge">WooCommerce</span>
+                        <span class="tech-badge">PHP</span>
+                        <span class="tech-badge">Open Source</span>
+                        <span class="tech-badge">Beta</span>
+                    </div>
+                </li>
+                <!-- Waymark - AV and conference tools -->
+                <li class="portfolio-item" id="project-waymark">
+                    <a href="https://waymarked.site" target="_blank" rel="noopener noreferrer" class="no-underline-link">
+                        <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#signs-post"></use></svg> Waymark</span>
+                    </a>
+                    <span class="project-desc">Δωρεάν εργαλεία για ηχοληψία, οπτικοακουστικά και συνέδρια. Τρέχουν τοπικά και offline, χωρίς εγκατάσταση. Πρώτο εργαλείο: Waymark Remote.</span>
+                    <span class="project-version" data-version="waymark" title="Ενημερώνεται καθημερινά από το GitHub">
+                        <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-branch"></use></svg> <span class="version-text">Ενημέρωση 08/12/2026</span>
+                    </span>
+                    <a class="project-repo-stats no-underline-link" data-repo="waymark" href="https://github.com/koulaxizis/waymark" target="_blank" rel="noopener noreferrer" title="Stars και forks στο GitHub, ενημερώνεται καθημερινά" hidden>
+                        <span class="repo-stat" data-stat="stars" hidden><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#star"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="star" data-many="stars">stars</span></span>
+                        <span class="repo-stat" data-stat="forks" hidden><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-fork"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="fork" data-many="forks">forks</span></span>
+                        <span class="repo-where">στο GitHub</span>
+                    </a>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Portable</span>
+                        <span class="tech-badge">Offline</span>
+                        <span class="tech-badge">Open Source</span>
+                        <span class="tech-badge">Σε ανάπτυξη</span>
+                    </div>
+                </li>
+                    </ul>
+                    <p class="oss-support"><a href="/support/">Στήριξε τα δωρεάν projects</a> · <a href="/work-with-me/">Συνεργάσου μαζί μου</a></p>
                 </section>
 
                 <!-- Koulaxizis Apps: the one Android channel for all our apps -->
@@ -513,105 +630,10 @@
                         <span class="tech-badge">Jetpack</span>
                     </div>
                 </li>
-                
-                <!-- orOS -->
-                <li class="portfolio-item">
-                    <a href="https://useoros.online" target="_blank" rel="noopener noreferrer" class="no-underline-link">
-                        <span class="project-name"><svg class="icon" viewBox="0 0 640 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#laptop-code"></use></svg> orOS</span>
-                    </a>
-                    <span class="project-desc">Στατικό λειτουργικό σύστημα στον browser. Δουλεύει και χωρίς internet και τα δεδομένα μένουν στη συσκευή σου.</span>
-                    <a class="project-repo-stats no-underline-link" data-repo="oros" href="https://github.com/koulaxizis/oros" target="_blank" rel="noopener noreferrer" title="Stars και forks στο GitHub, ενημερώνεται καθημερινά">
-                        <span class="repo-stat" data-stat="stars"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#star"></use></svg> <span class="repo-number">1</span> <span class="repo-label" data-one="star" data-many="stars">star</span></span>
-                        <span class="repo-stat" data-stat="forks" hidden><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-fork"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="fork" data-many="forks">forks</span></span>
-                        <span class="repo-where">στο GitHub</span>
-                    </a>
-                    <div class="tech-badges">
-                        <span class="tech-badge">Open Source</span>
-                        <span class="tech-badge">Privacy-First</span>
-                        <span class="tech-badge">PWA</span>
-                        <span class="tech-badge">Android (F-Droid)</span>
-                    </div>
-                </li>
-				
+                				
             </ul>
                 </div>
-        
-        <hr class="divider-sub" style="display: block; margin: 2rem 0; border: 0; height: 1px; background: linear-gradient(to right, transparent, var(--border-color), transparent); opacity: 0.6;">
-        
-        <!-- Υποενότητα 3: Εφαρμογές -->
-        <div class="sub-section">
-            <h4 style="font-size: 1rem; color: var(--secondary-text); margin-bottom: 1rem; font-weight: 600;">
-                <svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#cubes"></use></svg> Εφαρμογές
-            </h4>
-            
-            <ul class="portfolio-list" style="list-style: none; padding: 0; margin: 0;">
-                
-                <!-- noxpress - WordPress Plugin Ecosystem -->
-                <li class="portfolio-item">
-                    <a href="https://noxpress.tech" target="_blank" rel="noopener noreferrer" class="no-underline-link">
-                        <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#brand-wordpress"></use></svg> Noxpress</span>
-                    </a>
-                    <span class="project-desc">Οικοσύστημα WordPress & WooCommerce plugins.</span>
-                    <span class="project-downloads" data-downloads="noxpress" title="Λήψεις από τα GitHub Releases, ενημερώνεται καθημερινά">
-                        <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#download"></use></svg> <span class="downloads-number">2.501</span> λήψεις στο GitHub <span class="downloads-date">· 08/12/2026</span>
-                    </span>
-                    <a class="project-repo-stats no-underline-link" data-repo="noxpress" href="https://github.com/koulaxizis/noxpress" target="_blank" rel="noopener noreferrer" title="Stars και forks στο GitHub, ενημερώνεται καθημερινά" hidden>
-                        <span class="repo-stat" data-stat="stars" hidden><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#star"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="star" data-many="stars">stars</span></span>
-                        <span class="repo-stat" data-stat="forks" hidden><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-fork"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="fork" data-many="forks">forks</span></span>
-                        <span class="repo-where">στο GitHub</span>
-                    </a>
-                    <div class="tech-badges">
-                        <span class="tech-badge">WordPress</span>
-                        <span class="tech-badge">WooCommerce</span>
-                        <span class="tech-badge">PHP</span>
-                        <span class="tech-badge">Open Source</span>
-                        <span class="tech-badge">Beta</span>
-                    </div>
-                </li>
-
-                <!-- NULL JSFX - Audio plugins -->
-                <li class="portfolio-item">
-                    <a href="https://nulljsfx.tech" target="_blank" rel="noopener noreferrer" class="no-underline-link">
-                        <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#sliders"></use></svg> NULL JSFX</span>
-                    </a>
-                    <span class="project-desc">Δωρεάν πρόσθετα ήχου για μίξη, για το Reaper και κάθε DAW.</span>
-                    <span class="project-downloads" data-downloads="nulljsfx" title="Λήψεις από τα GitHub Releases, ενημερώνεται καθημερινά">
-                        <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#download"></use></svg> <span class="downloads-number">10.548</span> λήψεις στο GitHub <span class="downloads-date">· 08/12/2026</span>
-                    </span>
-                    <a class="project-repo-stats no-underline-link" data-repo="nulljsfx" href="https://github.com/koulaxizis/null-jsfx" target="_blank" rel="noopener noreferrer" title="Stars και forks στο GitHub, ενημερώνεται καθημερινά">
-                        <span class="repo-stat" data-stat="stars"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#star"></use></svg> <span class="repo-number">14</span> <span class="repo-label" data-one="star" data-many="stars">stars</span></span>
-                        <span class="repo-stat" data-stat="forks" hidden><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-fork"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="fork" data-many="forks">forks</span></span>
-                        <span class="repo-where">στο GitHub</span>
-                    </a>
-                    <div class="tech-badges">
-                        <span class="tech-badge">JSFX</span>
-                        <span class="tech-badge">VST3 / CLAP</span>
-                        <span class="tech-badge">LV2</span>
-                        <span class="tech-badge">Open Source</span>
-                    </div>
-                </li>
-
-                <!-- Waymark - AV and conference tools -->
-                <li class="portfolio-item">
-                    <a href="https://waymarked.site" target="_blank" rel="noopener noreferrer" class="no-underline-link">
-                        <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#signs-post"></use></svg> Waymark</span>
-                    </a>
-                    <span class="project-desc">Δωρεάν εργαλεία για ηχοληψία, οπτικοακουστικά και συνέδρια. Τρέχουν τοπικά και offline, χωρίς εγκατάσταση. Πρώτο εργαλείο: Waymark Remote.</span>
-                    <a class="project-repo-stats no-underline-link" data-repo="waymark" href="https://github.com/koulaxizis/waymark" target="_blank" rel="noopener noreferrer" title="Stars και forks στο GitHub, ενημερώνεται καθημερινά" hidden>
-                        <span class="repo-stat" data-stat="stars" hidden><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#star"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="star" data-many="stars">stars</span></span>
-                        <span class="repo-stat" data-stat="forks" hidden><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-fork"></use></svg> <span class="repo-number">0</span> <span class="repo-label" data-one="fork" data-many="forks">forks</span></span>
-                        <span class="repo-where">στο GitHub</span>
-                    </a>
-                    <div class="tech-badges">
-                        <span class="tech-badge">Portable</span>
-                        <span class="tech-badge">Offline</span>
-                        <span class="tech-badge">Open Source</span>
-                        <span class="tech-badge">Σε ανάπτυξη</span>
-                    </div>
-                </li>
-            </ul>
-        </div>
-    </div>
+            </div>
 </section>
 
                 <!-- New Section: Products (Merchandise) -->
@@ -839,7 +861,7 @@
                     <span>Σχεδιασμός: <a href="#" id="designerReload" style="cursor: pointer;" aria-label="Hard refresh της σελίδας" itemprop="author">Χρήστος Κουλαξίζης</a></span>
                     <span style="color: var(--border-color); margin: 0 0.5rem;">•</span>
                     <span style="font-size: 0.8rem; color: var(--secondary-text); white-space: nowrap;">
-                        <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-branch"></use></svg> V3.68 | 08/12/2026
+                        <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#code-branch"></use></svg> V3.69 | 08/12/2026
                     </span>
                 </p>
             </div>
