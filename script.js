@@ -724,6 +724,54 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
+// GitHub stars / forks / watchers (REPO-STATS): downloads.json "repos"
+// {key: {stars, forks, watchers}}, copied every day by update-downloads.js.
+// Card lines ([data-repo]) show each number only when it is above 0 and hide
+// the whole line when none is. [data-repo-num="key.field"] elements in
+// «Σύνδεσμοι» get the number as it is. The numbers in the page stay if the
+// fetch fails.
+document.addEventListener('DOMContentLoaded', async () => {
+    const cards = document.querySelectorAll('[data-repo]');
+    const nums = document.querySelectorAll('[data-repo-num]');
+    if (!cards.length && !nums.length) return;
+    const label = (el, n) => {
+        if (el && el.dataset.one && el.dataset.many) el.textContent = n === 1 ? el.dataset.one : el.dataset.many;
+    };
+    try {
+        const response = await fetch('/downloads.json?t=' + Date.now(), { cache: 'no-cache' });
+        if (!response.ok) return;
+        const data = await response.json();
+        const repos = data && data.repos;
+        if (!repos) return;
+        cards.forEach((card) => {
+            const repo = repos[card.dataset.repo];
+            if (!repo) return;
+            let any = false;
+            card.querySelectorAll('[data-stat]').forEach((part) => {
+                const n = repo[part.dataset.stat];
+                const show = Number.isFinite(n) && n > 0;
+                if (show) {
+                    const numberEl = part.querySelector('.repo-number');
+                    if (numberEl) numberEl.textContent = n.toLocaleString('el-GR');
+                    label(part.querySelector('.repo-label'), n);
+                    any = true;
+                }
+                part.hidden = !show;
+            });
+            card.hidden = !any;
+        });
+        nums.forEach((el) => {
+            const [key, field] = el.dataset.repoNum.split('.');
+            const n = repos[key] && repos[key][field];
+            if (!Number.isFinite(n)) return;
+            el.textContent = n.toLocaleString('el-GR');
+            label(document.querySelector('[data-repo-label="' + el.dataset.repoNum + '"]'), n);
+        });
+    } catch (error) {
+        console.log('Repo stats: keeping the numbers in the page', error);
+    }
+});
+
 // ========================================
 // === PWA SERVICE WORKER REGISTRATION ===
 // ========================================

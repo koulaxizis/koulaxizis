@@ -9,6 +9,10 @@
 //   by itself, and except the "media" / "media-kit" pre-releases (videos, press kit).
 // - Noxpress: every asset of every release (all plugins are beta pre-releases),
 //   except the .sha256 checksum files.
+//
+// It also copies the public stars, forks and watchers of the repositories the
+// page shows (project cards and «Σύνδεσμοι») into "repos", so the page never
+// calls GitHub itself.
 
 const fs = require('fs');
 const path = require('path');
@@ -70,7 +74,17 @@ const PROJECTS = {
     }
 };
 
-async function fetchAllReleases(repo) {
+// Repositories whose stars / forks / watchers the page shows (key -> repo).
+const REPOS = {
+    nulljsfx: 'koulaxizis/null-jsfx',
+    oros: 'koulaxizis/oros',
+    noxpress: 'koulaxizis/noxpress',
+    waymark: 'koulaxizis/waymark',
+    reaper: 'koulaxizis/reaper',
+    scribus: 'koulaxizis/scribus'
+};
+
+function apiHeaders() {
     const headers = {
         'Accept': 'application/vnd.github+json',
         'User-Agent': 'koulaxizis-gr-download-counter'
@@ -78,6 +92,33 @@ async function fetchAllReleases(repo) {
     if (process.env.GITHUB_TOKEN) {
         headers['Authorization'] = 'Bearer ' + process.env.GITHUB_TOKEN;
     }
+    return headers;
+}
+
+// Stars can go down (someone un-stars), so these are the current values, not
+// the highest known. A repository that cannot be read keeps its previous numbers.
+async function repoStats(previous) {
+    const before = (previous && previous.repos) || {};
+    const repos = {};
+    for (const [key, repo] of Object.entries(REPOS)) {
+        try {
+            const res = await fetch('https://api.github.com/repos/' + repo, { headers: apiHeaders() });
+            if (!res.ok) throw new Error('GitHub API answered ' + res.status);
+            const info = await res.json();
+            const stars = info.stargazers_count, forks = info.forks_count, watchers = info.subscribers_count;
+            if (![stars, forks, watchers].every(Number.isFinite)) throw new Error('unexpected answer');
+            repos[key] = { repo, stars, forks, watchers };
+            console.log(repo + ': ' + stars + ' stars, ' + forks + ' forks, ' + watchers + ' watchers');
+        } catch (e) {
+            console.log(repo + ': not read (' + e.message + '), keeping the previous numbers');
+            if (before[key]) repos[key] = before[key];
+        }
+    }
+    return repos;
+}
+
+async function fetchAllReleases(repo) {
+    const headers = apiHeaders();
 
     const releases = [];
     for (let page = 1; page <= 50; page++) {
@@ -152,6 +193,8 @@ async function main() {
         source: 'GitHub Releases (asset download_count)',
         projects
     };
+    const repos = await repoStats(previous);
+    if (Object.keys(repos).length) data.repos = repos;
     const droid = await android(previous);
     if (droid) {
         data.android = droid;

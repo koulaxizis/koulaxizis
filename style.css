@@ -488,6 +488,55 @@ hr.divider {
     opacity: 0.75;
 }
 
+.portfolio-item .project-repo-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    width: fit-content;
+    font-size: 0.8rem;
+    color: var(--secondary-text);
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-item .project-repo-stats[hidden],
+.portfolio-item .project-repo-stats .repo-stat[hidden] {
+    display: none;
+}
+
+.portfolio-item .project-repo-stats .repo-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* "·" between stars and forks when both are shown */
+.portfolio-item .project-repo-stats .repo-stat:not([hidden]) ~ .repo-stat:not([hidden])::before {
+    content: "·";
+    margin-right: 0.1rem;
+}
+
+.portfolio-item .project-repo-stats .repo-number {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.portfolio-item .project-repo-stats .repo-where {
+    opacity: 0.75;
+}
+
+.portfolio-item .project-repo-stats:hover .repo-where,
+.portfolio-item .project-repo-stats:focus-visible .repo-where {
+    text-decoration: underline;
+}
+
+@media (pointer: coarse) {
+    .portfolio-item .project-repo-stats {
+        min-height: 44px;
+        margin: -0.6rem 0 -0.1rem;
+    }
+}
+
 .tech-badges {
     display: flex;
     flex-wrap: wrap;
