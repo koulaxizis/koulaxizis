@@ -5,14 +5,52 @@
     "nulljsfx": {
       "name": "NULL JSFX",
       "repo": "koulaxizis/null-jsfx",
-      "downloads": 10548,
+      "downloads": 10748,
       "releases": 23
     },
     "noxpress": {
       "name": "Noxpress",
       "repo": "koulaxizis/noxpress",
-      "downloads": 2501,
+      "downloads": 2505,
       "releases": 763
+    }
+  },
+  "repos": {
+    "nulljsfx": {
+      "repo": "koulaxizis/null-jsfx",
+      "stars": 14,
+      "forks": 0,
+      "watchers": 0
+    },
+    "oros": {
+      "repo": "koulaxizis/oros",
+      "stars": 1,
+      "forks": 0,
+      "watchers": 0
+    },
+    "noxpress": {
+      "repo": "koulaxizis/noxpress",
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "waymark": {
+      "repo": "koulaxizis/waymark",
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0
+    },
+    "reaper": {
+      "repo": "koulaxizis/reaper",
+      "stars": 82,
+      "forks": 15,
+      "watchers": 6
+    },
+    "scribus": {
+      "repo": "koulaxizis/scribus",
+      "stars": 3,
+      "forks": 1,
+      "watchers": 1
     }
   },
   "android": {
