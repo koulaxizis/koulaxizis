@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "source": "GitHub Releases (asset download_count)",
   "projects": {
     "nulljsfx": {
       "name": "NULL JSFX",
       "repo": "koulaxizis/null-jsfx",
-      "downloads": 10767,
+      "downloads": 10891,
       "releases": 23
     },
     "noxpress": {
@@ -29,8 +29,8 @@
       "stars": 1,
       "forks": 0,
       "watchers": 0,
-      "version": "10.08.00",
-      "date": "2026-12-08"
+      "version": "10.12.00",
+      "date": "2026-12-09"
     },
     "noxpress": {
       "repo": "koulaxizis/noxpress",
@@ -60,8 +60,8 @@
     }
   },
   "android": {
-    "manager": 447,
-    "all": 1977,
-    "via": 319
+    "manager": 469,
+    "all": 2009,
+    "via": 320
   }
 }
