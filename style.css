@@ -537,6 +537,82 @@ hr.divider {
     }
 }
 
+/* Open source section (OSS-1) */
+.oss-intro {
+    color: var(--secondary-text);
+    margin-bottom: 0.6rem;
+}
+
+.oss-totals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    margin: 0 0 0.4rem;
+}
+
+.oss-totals span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.oss-totals strong {
+    color: var(--text-color);
+}
+
+.oss-support {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+}
+
+.portfolio-item .project-version {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--secondary-text);
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-item[id^="project-"] {
+    scroll-margin-top: 4rem;
+}
+
+/* Project chips under the header, small screens only (OSS-6) */
+.project-chips {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .project-chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+    .project-chips a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 0.9rem;
+        border: 1px solid var(--border-color);
+        border-radius: 999px;
+        background: var(--card-bg);
+        color: var(--text-color);
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+    .project-chips a:hover,
+    .project-chips a:focus-visible {
+        border-color: var(--accent-color);
+        color: var(--accent-color);
+    }
+}
+
 .tech-badges {
     display: flex;
     flex-wrap: wrap;

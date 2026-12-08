@@ -12,7 +12,10 @@
 //
 // It also copies the public stars, forks and watchers of the repositories the
 // page shows (project cards and «Σύνδεσμοι») into "repos", so the page never
-// calls GitHub itself.
+// calls GitHub itself, plus each project's latest version and date ("version",
+// "date"): NULL JSFX = newest normal release, Noxpress = date of the newest
+// release (no plugin name), orOS = APP_VERSION in shell.js and the date of the
+// newest commit on main, Waymark = date of the newest commit on main.
 
 const fs = require('fs');
 const path = require('path');
@@ -137,19 +140,51 @@ async function fetchAllReleases(repo) {
     throw new Error(repo + ': more than 50 pages of releases, refusing to guess');
 }
 
+// Athens date, YYYY-MM-DD
+function athensDate(when) {
+    return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(when);
+}
+
 async function countDownloads(project) {
     const releases = await fetchAllReleases(project.repo);
     let downloads = 0;
     let counted = 0;
+    let newest = null;
     for (const rel of releases) {
         if (!project.includeRelease(rel)) continue;
         counted++;
+        if (rel.published_at && (!newest || rel.published_at > newest.published_at)) newest = rel;
         for (const asset of rel.assets || []) {
             if (project.includeAsset(asset)) downloads += asset.download_count;
         }
     }
-    return { downloads, releases: counted };
+    return { downloads, releases: counted, newest };
 }
+
+// Latest version / date of the projects that are not counted by releases.
+async function latestFromMain(repo, versionFile, versionPattern) {
+    const out = {};
+    const res = await fetch('https://api.github.com/repos/' + repo + '/commits?per_page=1', { headers: apiHeaders() });
+    if (!res.ok) throw new Error('GitHub API answered ' + res.status);
+    const commits = await res.json();
+    const when = commits && commits[0] && commits[0].commit && commits[0].commit.committer && commits[0].commit.committer.date;
+    if (!when) throw new Error('no commit date');
+    out.date = athensDate(new Date(when));
+    if (versionFile) {
+        const raw = await fetch('https://raw.githubusercontent.com/' + repo + '/HEAD/' + versionFile, { headers: { 'User-Agent': 'koulaxizis-gr-download-counter' } });
+        if (!raw.ok) throw new Error(versionFile + ' answered ' + raw.status);
+        const m = (await raw.text()).match(versionPattern);
+        if (m) out.version = m[1];
+    }
+    return out;
+}
+
+const FROM_MAIN = {
+    oros: ['koulaxizis/oros', 'shell.js', /APP_VERSION\s*=\s*["']([0-9][0-9A-Za-z.\-]*)["']/],
+    waymark: ['koulaxizis/waymark', null, null]
+};
 
 async function main() {
     let previous = null;
@@ -160,9 +195,7 @@ async function main() {
     }
 
     // Athens date, YYYY-MM-DD
-    const updated = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit'
-    }).format(new Date());
+    const updated = athensDate(new Date());
 
     // The workflow is scheduled several times a day because GitHub often drops
     // scheduled runs; only the first run of each Athens day updates the numbers.
@@ -172,8 +205,13 @@ async function main() {
     }
 
     const projects = {};
+    const latest = {};
     for (const [key, project] of Object.entries(PROJECTS)) {
         const result = await countDownloads(project);
+        if (result.newest) {
+            latest[key] = { date: athensDate(new Date(result.newest.published_at)) };
+            if (key === 'nulljsfx') latest[key].version = result.newest.tag_name;
+        }
         const before = previous && previous.projects && previous.projects[key]
             ? previous.projects[key].downloads
             : 0;
@@ -193,7 +231,22 @@ async function main() {
         source: 'GitHub Releases (asset download_count)',
         projects
     };
+    for (const [key, [repo, file, pattern]] of Object.entries(FROM_MAIN)) {
+        try {
+            latest[key] = await latestFromMain(repo, file, pattern);
+        } catch (e) {
+            console.log(repo + ': latest version not read (' + e.message + ')');
+        }
+    }
     const repos = await repoStats(previous);
+    for (const [key, info] of Object.entries(latest)) {
+        if (!repos[key]) continue;
+        // a value that could not be read this time keeps the previous one
+        const before = (previous && previous.repos && previous.repos[key]) || {};
+        if (info.version || before.version) repos[key].version = info.version || before.version;
+        if (info.date || before.date) repos[key].date = info.date || before.date;
+        console.log(repos[key].repo + ': latest ' + (repos[key].version || '-') + ' on ' + (repos[key].date || '-'));
+    }
     if (Object.keys(repos).length) data.repos = repos;
     const droid = await android(previous);
     if (droid) {
