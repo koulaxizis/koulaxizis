@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "source": "GitHub Releases (asset download_count)",
   "projects": {
     "nulljsfx": {
       "name": "NULL JSFX",
       "repo": "koulaxizis/null-jsfx",
-      "downloads": 13255,
+      "downloads": 13757,
       "releases": 24
     },
     "noxpress": {
       "name": "Noxpress",
       "repo": "koulaxizis/noxpress",
-      "downloads": 2551,
-      "releases": 775
+      "downloads": 2574,
+      "releases": 782
     }
   },
   "repos": {
     "nulljsfx": {
       "repo": "koulaxizis/null-jsfx",
-      "stars": 18,
+      "stars": 19,
       "forks": 0,
       "watchers": 0,
       "version": "4.3",
@@ -29,15 +29,15 @@
       "stars": 1,
       "forks": 0,
       "watchers": 0,
-      "version": "10.28.00",
-      "date": "2026-12-13"
+      "version": "10.40.00",
+      "date": "2026-12-15"
     },
     "noxpress": {
       "repo": "koulaxizis/noxpress",
       "stars": 0,
       "forks": 0,
       "watchers": 0,
-      "date": "2026-12-13"
+      "date": "2026-12-14"
     },
     "waymark": {
       "repo": "koulaxizis/waymark",
@@ -60,8 +60,8 @@
     }
   },
   "android": {
-    "manager": 528,
-    "all": 2370,
-    "via": 348
+    "manager": 542,
+    "all": 2393,
+    "via": 351
   }
 }
