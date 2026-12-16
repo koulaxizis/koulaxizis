@@ -12,6 +12,9 @@
     --focus-color: #bb86fc;
     --highlight-color: #ff9800;
     --success: #4CAF50;
+    --success-text: #4CAF50;
+    --lh-good: #33FF57;
+    --lh-mid: #FFB300;
     --error: #f44336;
     --warning: #ffc107;
     
@@ -32,6 +35,10 @@ body.light-mode {
     --card-bg: #f5f5f5;
     --shadow-color: rgba(0,0,0,0.1);
     --focus-color: #6200ee;
+    /* Text colours that keep 4.5:1 on the light background (site quality check 2026-12-16) */
+    --success-text: #1a7f37;
+    --lh-good: #1a7f37;
+    --lh-mid: #9a6700;
 }
 
 /* ======================================== */
@@ -923,6 +930,7 @@ footer {
 
 .music-platform-btn {
     display: inline-flex; 
+    min-height: 44px;
     align-items: center; 
     gap: 0.5rem;
     padding: 0.6rem 1rem; 
@@ -1015,6 +1023,7 @@ footer {
     margin-bottom: 1rem;
 }
 
+.sub-section h3,
 .sub-section h4 {
     font-size: 1.05rem;
     color: var(--text-color);
@@ -1168,3 +1177,10 @@ footer a {
     .apps-card { flex-direction: column; padding: var(--spacing-sm); }
     .apps-card-icon { width: 56px; height: 56px; }
 }
+
+/* Lighthouse score digits: theme colours instead of inline neon (contrast, 2026-12-16) */
+.lh-value.lh-good { color: var(--lh-good); }
+.lh-value.lh-mid { color: var(--lh-mid); }
+
+/* Menu button: at least 44x44 px tap target (2026-12-16) */
+.hamburger-btn { min-width: 44px; min-height: 44px; }

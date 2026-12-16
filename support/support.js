@@ -35,5 +35,9 @@
 	} catch (e) { /* blocked storage */ }
 	var m = /[?&]lang=(en|el)\b/.exec(location.search);
 	if (m) { start = m[1]; }
+	if (m) {
+		var canon = document.querySelector('link[rel="canonical"]');
+		if (canon) { canon.setAttribute('href', canon.getAttribute('href').split('?')[0] + '?lang=' + m[1]); }
+	}
 	if (start !== 'el') { apply(start); }
 })();
