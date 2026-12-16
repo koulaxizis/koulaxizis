@@ -52,13 +52,15 @@
     ├── assets/emoji/picker.css  # Dark-theme overrides for the PicMo emoji picker
     ├── assets/emoji/picmo/   # Self-hosted PicMo 5.8.5 (MIT), so the admin page loads no third-party script
     ├── assets/emoji/emojibase-data/  # Self-hosted emoji data for PicMo (emojibase-data 15.3.2, MIT)
-    ├── updates.json          # All updates (the "database")
+    ├── updates.json          # The newest 30 updates (the "database")
+    ├── updates-archive.json  # Older updates, moved by rotate-updates.js; loaded on «Παλαιότερες ενημερώσεις»
     ├── feed.xml              # RSS 2.0 feed, generated from updates.json (do not edit by hand)
     ├── generate-rss.js       # Node script that builds feed.xml
+    ├── rotate-updates.js     # Keeps updates.json at 30 updates, moves older ones to updates-archive.json
     ├── downloads.json        # NULL JSFX / Noxpress download counts (written daily by update-downloads.yml)
     ├── update-downloads.js   # Node script that sums the public GitHub Releases download counters
     ├── .github/workflows/
-    │   ├── generate-rss.yml  # Runs generate-rss.js on every push that changes updates.json
+    │   ├── generate-rss.yml  # On every push that changes updates.json: rotate-updates.js, then generate-rss.js
     │   ├── update-downloads.yml  # Daily: runs update-downloads.js and commits downloads.json
     │   └── security.yml      # Semgrep + Gitleaks scan on PRs, pushes and weekly (report-only for now)
     ├── sw.js                 # Service worker (offline support and caching)
@@ -78,7 +80,7 @@
 1. Open `https://koulaxizis.gr/admin.html` and paste a fine-grained GitHub token limited to this repository with **Contents: Read and write** only.
 2. Write the post, pick 1 to 5 emoji tags, and press **📤 Αποστολή** (or `Ctrl+Enter`).
 3. The panel reads the current `updates.json` through the GitHub Contents API, adds the new post at the top, and commits it to `main`. If the file changed in the meantime it re-reads and retries (up to 3 times); if every attempt fails it shows an error and keeps the text as a draft.
-4. The push triggers `generate-rss.yml`, which rebuilds `feed.xml` and commits it.
+4. The push triggers `generate-rss.yml`, which moves updates past the newest 30 to `updates-archive.json`, rebuilds `feed.xml` and commits them. Older updates are then edited in `updates-archive.json` by hand (PR), not from the panel.
 5. GitHub Pages republishes the site and the new post appears in the sidebar.
 
 ### Deleting posts
@@ -124,7 +126,7 @@ Each entry in `updates.json` looks like this:
 - **Same origin only**: requests to other sites (e.g. the GitHub API from the admin page) pass through untouched and are never cached.
 - **JSON/XML** (`updates.json`, `feed.xml`, `downloads.json`): always fetched fresh, cached copy when offline.
 - **CSS/JS/images**: served from cache, refreshed in the background.
-- **Versioning**: `CACHE_NAME` (currently `koulaxizis-v44`). Increase it whenever cached files change so visitors get the new versions; old caches are deleted on activation.
+- **Versioning**: `CACHE_NAME` (currently `koulaxizis-v50`). Increase it whenever cached files change so visitors get the new versions; old caches are deleted on activation. In the same step, set the `?v=` query on style.css, script.js, icons.svg and ubuntu-mono.css (index.html, card/index.html, 404.html, construction.html, script.js, sw.js) to the new footer version, so the URLs change with the files.
 
 ---
 

@@ -62,6 +62,30 @@ let visibleCount = itemsPerPage;
 let allUniqueTags = [];
 let currentFilter = 'all';
 let filterBarBuilt = false;
+// updates.json holds the newest 30 updates; older ones are in updates-archive.json
+// (moved there by rotate-updates.js) and load only when the visitor asks for them.
+let archiveLoaded = false;
+let archiveLoading = false;
+
+async function loadArchive() {
+    if (archiveLoaded || archiveLoading) return;
+    archiveLoading = true;
+    try {
+        const response = await fetch('/updates-archive.json', { cache: 'no-cache' });
+        if (response.ok) {
+            const data = await response.json();
+            const seen = new Set(allUpdates.map(u => u.date + '|' + u.content));
+            (data.updates || []).forEach(u => {
+                if (!seen.has(u.date + '|' + u.content)) allUpdates.push(u);
+            });
+            allUpdates.sort((a, b) => new Date(b.date) - new Date(a.date));
+        }
+    } catch (error) {
+        console.error('Σφάλμα φόρτωσης παλαιότερων updates:', error);
+    }
+    archiveLoaded = true;
+    archiveLoading = false;
+}
 
 function showSkeletons() {
     if (!updatesContainer) return;
@@ -318,7 +342,7 @@ function createArticleElement(update) {
     const relativeTime = getRelativeTime(update.parsedDate || update.date);
     article.innerHTML = `<time class="date dt-published" datetime="${escapeHtml(update.date || '')}">${relativeTime}</time>` +
         `<div class="content e-content"><p>${formattedContent}</p></div>` +
-        `<div class="update-bottom-row">${tagsHtml}<button class="share-update-btn" aria-label="Κοινοποίηση ενημέρωσης" title="Κοινοποίηση"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#share-nodes"></use></svg></button></div>`;
+        `<div class="update-bottom-row">${tagsHtml}<button class="share-update-btn" aria-label="Κοινοποίηση ενημέρωσης" title="Κοινοποίηση"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#share-nodes"></use></svg></button></div>`;
 
     article.querySelectorAll('.tag-display').forEach(span => {
         span.addEventListener('click', (e) => {
@@ -335,10 +359,10 @@ function createArticleElement(update) {
         if (isDesktop) {
             try {
                 await navigator.clipboard.writeText(update.content);
-                shareBtn.innerHTML = '<svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#check"></use></svg>';
+                shareBtn.innerHTML = '<svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#check"></use></svg>';
                 shareBtn.classList.add('copied');
                 setTimeout(() => { 
-                    shareBtn.innerHTML = '<svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#share-nodes"></use></svg>'; 
+                    shareBtn.innerHTML = '<svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#share-nodes"></use></svg>'; 
                     shareBtn.classList.remove('copied'); 
                 }, 2000);
             } catch (err) {
@@ -355,10 +379,10 @@ function createArticleElement(update) {
             } else {
                 try {
                     await navigator.clipboard.writeText(update.content);
-                    shareBtn.innerHTML = '<svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#check"></use></svg>';
+                    shareBtn.innerHTML = '<svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#check"></use></svg>';
                     shareBtn.classList.add('copied');
                     setTimeout(() => { 
-                        shareBtn.innerHTML = '<svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.52#share-nodes"></use></svg>'; 
+                        shareBtn.innerHTML = '<svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#share-nodes"></use></svg>'; 
                         shareBtn.classList.remove('copied'); 
                     }, 2000);
                 } catch (err) {
@@ -409,7 +433,12 @@ function updateButton() {
     }
     
     if (visibleCount >= filteredUpdates.length) {
-        loadMoreBtn.style.display = 'none';
+        if (archiveLoaded) {
+            loadMoreBtn.style.display = 'none';
+        } else {
+            loadMoreBtn.style.display = 'block';
+            loadMoreBtn.textContent = 'Παλαιότερες ενημερώσεις';
+        }
     } else {
         loadMoreBtn.style.display = 'block';
         loadMoreBtn.textContent = `Προβολή προηγούμενων (${filteredUpdates.length - visibleCount} ακόμη)`;
@@ -417,8 +446,13 @@ function updateButton() {
 }
 
 if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', () => {
+    loadMoreBtn.addEventListener('click', async () => {
         const scrollPos = window.scrollY;
+        if (!archiveLoaded && visibleCount >= allUpdates.length) {
+            loadMoreBtn.disabled = true;
+            await loadArchive();
+            loadMoreBtn.disabled = false;
+        }
         visibleCount += itemsPerPage;
         renderUpdates();
         updateButton();
