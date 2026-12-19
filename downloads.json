@@ -13,6 +13,12 @@
       "repo": "koulaxizis/noxpress",
       "downloads": 2585,
       "releases": 785
+    },
+    "soffitta": {
+      "name": "Soffitta",
+      "repo": "koulaxizis/soffitta",
+      "downloads": 9,
+      "releases": 2
     }
   },
   "repos": {
@@ -41,6 +47,13 @@
     },
     "waymark": {
       "repo": "koulaxizis/waymark",
+      "stars": 0,
+      "forks": 0,
+      "watchers": 0,
+      "date": "2026-12-19"
+    },
+    "soffitta": {
+      "repo": "koulaxizis/soffitta",
       "stars": 0,
       "forks": 0,
       "watchers": 0,
