@@ -701,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.table(features);
 });
 // ========================================
-// === DOWNLOAD COUNTS (NULL JSFX, Noxpress) ===
+// === DOWNLOAD COUNTS (NULL JSFX, Noxpress, Soffitta) ===
 // ========================================
 // downloads.json is refreshed every day by .github/workflows/update-downloads.yml
 // from the public GitHub Releases counters. Same-origin file, no third-party request.
@@ -813,11 +813,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
 
         // Totals above the Open source cards: downloads of the counted projects
-        // and stars of the four project repositories.
+        // and stars of the five project repositories.
         const totals = document.querySelector('[data-oss-totals]');
         if (totals) {
             const dl = Object.values(data.projects || {}).reduce((sum, p) => sum + (Number.isFinite(p.downloads) ? p.downloads : 0), 0);
-            const stars = ['oros', 'nulljsfx', 'noxpress', 'waymark'].reduce((sum, k) => sum + (repos[k] && Number.isFinite(repos[k].stars) ? repos[k].stars : 0), 0);
+            const stars = ['oros', 'nulljsfx', 'noxpress', 'waymark', 'soffitta'].reduce((sum, k) => sum + (repos[k] && Number.isFinite(repos[k].stars) ? repos[k].stars : 0), 0);
             const dlEl = totals.querySelector('.oss-downloads');
             const starsEl = totals.querySelector('.oss-stars');
             if (dlEl && dl > 0) dlEl.textContent = dl.toLocaleString('el-GR');

@@ -1,11 +1,11 @@
 // sw.js - Διορθωμένη έκδοση με ασφάλεια promises
-const CACHE_NAME = 'koulaxizis-v50'; // Αύξηση έκδοσης σε κάθε αλλαγή cached αρχείων
+const CACHE_NAME = 'koulaxizis-v51'; // Αύξηση έκδοσης σε κάθε αλλαγή cached αρχείων
 const urlsToCache = [
   '/',
   '/index.html',
   // Same URLs (with ?v=) as the pages request them, so offline matches work.
   '/style.css?v=3.80',
-  '/script.js?v=3.80',
+  '/script.js?v=3.83',
   '/assets/fonts/ubuntu-mono/ubuntu-mono.css?v=3.80',
   '/assets/icons.svg?v=3.80',
   '/icon-192.webp',

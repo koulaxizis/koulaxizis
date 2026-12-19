@@ -1,5 +1,6 @@
 // update-downloads.js
-// Reads the public GitHub Releases download counters of NULL JSFX and Noxpress
+// Reads the public GitHub Releases download counters of NULL JSFX, Noxpress and
+// Soffitta
 // and writes them to downloads.json, which the project cards on index.html read.
 // No dependencies; needs Node 18+ (global fetch). Run: node update-downloads.js
 //
@@ -9,12 +10,14 @@
 //   by itself, and except the "media" / "media-kit" pre-releases (videos, press kit).
 // - Noxpress: every asset of every release (all plugins are beta pre-releases),
 //   except the .sha256 checksum files.
+// - Soffitta: every asset of every release (one tag per tool, <tool>-vX.Y.Z),
+//   except the SHA256SUMS.txt checksum files.
 //
 // It also copies the public stars, forks and watchers of the repositories the
 // page shows (project cards and «Σύνδεσμοι») into "repos", so the page never
 // calls GitHub itself, plus each project's latest version and date ("version",
-// "date"): NULL JSFX = newest normal release, Noxpress = date of the newest
-// release (no plugin name), orOS = APP_VERSION in shell.js and the date of the
+// "date"): NULL JSFX = newest normal release, Noxpress and Soffitta = date of
+// the newest release (no plugin or tool name), orOS = APP_VERSION in shell.js and the date of the
 // newest commit on main, Waymark = date of the newest commit on main.
 
 const fs = require('fs');
@@ -74,6 +77,12 @@ const PROJECTS = {
         repo: 'koulaxizis/noxpress',
         includeRelease: (rel) => !rel.draft,
         includeAsset: (asset) => !asset.name.toLowerCase().endsWith('.sha256')
+    },
+    soffitta: {
+        name: 'Soffitta',
+        repo: 'koulaxizis/soffitta',
+        includeRelease: (rel) => !rel.draft,
+        includeAsset: (asset) => !/^sha256sums/i.test(asset.name)
     }
 };
 
@@ -83,6 +92,7 @@ const REPOS = {
     oros: 'koulaxizis/oros',
     noxpress: 'koulaxizis/noxpress',
     waymark: 'koulaxizis/waymark',
+    soffitta: 'koulaxizis/soffitta',
     reaper: 'koulaxizis/reaper',
     scribus: 'koulaxizis/scribus'
 };
