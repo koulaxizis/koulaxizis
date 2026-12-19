@@ -5,14 +5,14 @@
     "nulljsfx": {
       "name": "NULL JSFX",
       "repo": "koulaxizis/null-jsfx",
-      "downloads": 15678,
+      "downloads": 15923,
       "releases": 25
     },
     "noxpress": {
       "name": "Noxpress",
       "repo": "koulaxizis/noxpress",
-      "downloads": 2585,
-      "releases": 785
+      "downloads": 2599,
+      "releases": 790
     },
     "soffitta": {
       "name": "Soffitta",
@@ -35,15 +35,15 @@
       "stars": 1,
       "forks": 0,
       "watchers": 0,
-      "version": "10.41.00",
-      "date": "2026-12-16"
+      "version": "10.41.01",
+      "date": "2026-12-19"
     },
     "noxpress": {
       "repo": "koulaxizis/noxpress",
       "stars": 0,
       "forks": 0,
       "watchers": 0,
-      "date": "2026-12-16"
+      "date": "2026-12-19"
     },
     "waymark": {
       "repo": "koulaxizis/waymark",
@@ -73,8 +73,8 @@
     }
   },
   "android": {
-    "manager": 571,
-    "all": 2633,
+    "manager": 577,
+    "all": 2688,
     "via": 369
   }
 }
