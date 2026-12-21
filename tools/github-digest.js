@@ -36,6 +36,31 @@ const OWN_TOKEN = process.env.DIGEST_TOKEN || '';
 const TOKEN = OWN_TOKEN || process.env.GITHUB_TOKEN || '';
 const WRITE_TOKEN = process.env.GITHUB_TOKEN || TOKEN; // the digest issue is written with the workflow token
 
+// Free-model trial (token proposal 12, Chris's card 2026-12-21: «Ναι, Cloudflare Workers AI»,
+// two weeks). Only when both secrets exist. Public data only: new release notes of public
+// repositories and new public issues. The notes are internal hints for the routines,
+// never published text; Cloudflare does not train on Workers AI content.
+const CF_TOKEN = process.env.CF_AI_TOKEN || '';
+const CF_ACCOUNT = process.env.CF_ACCOUNT_ID || '';
+const CF_MODEL = process.env.CF_AI_MODEL || '@cf/google/gemma-4-26b-a4b-it';
+const AI_MAX_CALLS = 12; // per run, far under the free 10,000 neurons a day
+
+async function askModel(system, text) {
+    const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/ai/run/${CF_MODEL}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${CF_TOKEN}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: [{ role: 'system', content: system }, { role: 'user', content: text }], max_tokens: 80 }),
+    });
+    if (!res.ok) throw new Error(`Workers AI: HTTP ${res.status}`);
+    const data = await res.json();
+    const r = data && data.result;
+    const out = (r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content))) || '';
+    return quiet(String(out).split('\n').find((l) => l.trim()) || '').slice(0, 200);
+}
+
+const RELEASE_NOTE = 'You write one internal note for a website editor. Read these release notes of a free software project and answer in ONE line of English: "VISIBLE: yes|no - <at most 20 words on what a user or website visitor would notice>". Answer "VISIBLE: no" for fixes of tests, CI, docs, version bumps or internal changes.';
+const ISSUE_NOTE = 'You sort GitHub issues. Answer in ONE line: "LABEL: bug|request|question|spam|other; LANG: <ISO 639-1 code of the issue text>".';
+
 async function api(path, { token = TOKEN, method = 'GET', body } = {}) {
     const res = await fetch(`https://api.github.com${path}`, {
         method,
@@ -132,7 +157,8 @@ async function main() {
                 if (i.pull_request || !fromOthers(i.user, i.body)) continue;
                 if (new Date(i.created_at) <= prevChecked) continue;
                 fresh.push({ repo: name, private: r.private, kind: 'issue', number: i.number,
-                    at: i.created_at, title: quiet(i.title), author: i.user.login, url: i.html_url });
+                    at: i.created_at, title: quiet(i.title), author: i.user.login, url: i.html_url,
+                    text: r.private ? '' : `${i.title}\n\n${String(i.body || '').slice(0, 3000)}` });
             }
             const comments = await paged(`/repos/${OWNER}/${name}/issues/comments?since=${since}`);
             for (const c of comments) {
@@ -159,12 +185,40 @@ async function main() {
                 head_date: head ? head.commit.committer.date : null,
                 releases: releases.filter((x) => !x.draft).map((x) => ({
                     tag: x.tag_name, name: quiet(x.name), prerelease: x.prerelease, published_at: x.published_at,
+                    text: `${x.name || x.tag_name}\n\n${String(x.body || '').slice(0, 4000)}`,
                 })),
             };
         } catch (e) {
             errors.push(`${name}: ${e.message}`);
         }
     }
+
+    // Free-model trial: notes for new public releases and issues (never on the first run).
+    const aiNotes = (prev.ai_notes || []).filter((n) => new Date(n.at) >= keepFrom);
+    if (CF_TOKEN && CF_ACCOUNT && prev.checked_utc) {
+        const known = new Set(aiNotes.map((n) => n.key));
+        const jobs = [];
+        for (const [name, src] of Object.entries(sources)) {
+            const before = new Set(((prev.sources || {})[name] || { releases: [] }).releases.map((x) => x.tag));
+            for (const rel of src.releases) {
+                const key = `release:${name}:${rel.tag}`;
+                if (!before.has(rel.tag) && !known.has(key)) jobs.push({ key, at: rel.published_at || now.toISOString(), system: RELEASE_NOTE, text: rel.text });
+            }
+        }
+        for (const x of fresh) {
+            const key = `issue:${x.repo}#${x.number}`;
+            if (x.kind === 'issue' && !x.private && !known.has(key)) jobs.push({ key, at: x.at, system: ISSUE_NOTE, text: x.text });
+        }
+        for (const job of jobs.slice(0, AI_MAX_CALLS)) {
+            try {
+                aiNotes.unshift({ key: job.key, at: job.at, model: CF_MODEL, note: await askModel(job.system, job.text) });
+            } catch (e) {
+                errors.push(`${job.key}: ${e.message}`);
+            }
+        }
+    }
+    for (const src of Object.values(sources)) for (const rel of src.releases) delete rel.text;
+    for (const x of fresh) delete x.text;
 
     // Private repositories: a count only. Public ones: the full item.
     const publicItem = (x) => (x.private
@@ -188,6 +242,8 @@ async function main() {
         sources,
         repos: Object.fromEntries(Object.entries(repoInfo).filter(([, v]) => !v.private)),
         private_repos: Object.keys(repoInfo).filter((k) => repoInfo[k].private),
+        ai_trial: Boolean(CF_TOKEN && CF_ACCOUNT),
+        ai_notes: aiNotes,
         errors,
     };
 
@@ -202,7 +258,7 @@ async function main() {
     ].join('\n');
 
     if (process.env.DRY_RUN) { // local test: print, write nothing
-        console.log(body.slice(0, 1500));
+        console.log(body.slice(0, process.env.DRY_RUN === 'full' ? Infinity : 1500));
         console.log(`dry run: ${fresh.length} new, ${items.length} kept, ${Object.keys(sources).length} sources, errors: ${errors.join('; ') || 'none'}`);
         return;
     }

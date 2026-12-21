@@ -7,6 +7,8 @@
 # (token proposals 7-9, approved by Chris 2026-12-21). See tools/github-digest.js.
 # Private repositories need the secret DIGEST_TOKEN (fine-grained, read-only);
 # without it only public repositories are covered, and the digest says so.
+# With CF_AI_TOKEN and CF_ACCOUNT_ID it also asks Cloudflare Workers AI (free plan, no
+# training on the content) for one-line notes on new public releases and issues.
 name: GitHub digest
 
 on:
@@ -41,4 +43,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DIGEST_TOKEN: ${{ secrets.DIGEST_TOKEN }}
+          # Free-model trial (token proposal 12): Cloudflare Workers AI, public data only.
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
         run: node tools/github-digest.js
