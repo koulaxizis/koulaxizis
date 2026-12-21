@@ -1,0 +1,44 @@
+# GitHub digest for the Claude routines: new issues and comments in every repository
+# of koulaxizis, plus head commits, releases and stars of the project repositories.
+# Runs without any AI model and writes one open issue labelled "github-digest"; a new
+# issue or comment by someone else adds a comment there, so the owner gets a GitHub
+# notification. The three-day issues routine, the daily updates routine and the
+# weekly stats routine read it first and end early when nothing changed
+# (token proposals 7-9, approved by Chris 2026-12-21). See tools/github-digest.js.
+# Private repositories need the secret DIGEST_TOKEN (fine-grained, read-only);
+# without it only public repositories are covered, and the digest says so.
+name: GitHub digest
+
+on:
+  schedule:
+    - cron: "7 */6 * * *"   # every 6 hours; GitHub sometimes drops scheduled runs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: github-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 'lts/*'
+
+      - name: Write the digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIGEST_TOKEN: ${{ secrets.DIGEST_TOKEN }}
+        run: node tools/github-digest.js
