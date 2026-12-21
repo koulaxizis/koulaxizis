@@ -45,7 +45,16 @@ const CF_ACCOUNT = process.env.CF_ACCOUNT_ID || '';
 const CF_MODEL = process.env.CF_AI_MODEL || '@cf/google/gemma-4-26b-a4b-it';
 const AI_MAX_CALLS = 12; // per run, far under the free 10,000 neurons a day
 
-async function askModel(system, text) {
+// Groq (the inference company, not xAI's Grok) runs the same jobs in parallel during the
+// trial, so the two notes can be compared (Chris 2026-12-21). Free tier, no card.
+const GROQ_KEY = process.env.GROQ_API_KEY || '';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
+function firstLine(out) {
+    return quiet(String(out || '').split('\n').find((l) => l.trim()) || '').slice(0, 200);
+}
+
+async function askCloudflare(system, text) {
     const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT}/ai/run/${CF_MODEL}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${CF_TOKEN}`, 'Content-Type': 'application/json' },
@@ -54,8 +63,18 @@ async function askModel(system, text) {
     if (!res.ok) throw new Error(`Workers AI: HTTP ${res.status}`);
     const data = await res.json();
     const r = data && data.result;
-    const out = (r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content))) || '';
-    return quiet(String(out).split('\n').find((l) => l.trim()) || '').slice(0, 200);
+    return firstLine(r && (r.response || (r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content)));
+}
+
+async function askGroq(system, text) {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${GROQ_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: GROQ_MODEL, messages: [{ role: 'system', content: system }, { role: 'user', content: text }], max_tokens: 300 }),
+    });
+    if (!res.ok) throw new Error(`Groq: HTTP ${res.status}`);
+    const data = await res.json();
+    return firstLine(data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content);
 }
 
 const RELEASE_NOTE = 'You write one internal note for a website editor. Read these release notes of a free software project and answer in ONE line of English: "VISIBLE: yes|no - <at most 20 words on what a user or website visitor would notice>". Answer "VISIBLE: no" for fixes of tests, CI, docs, version bumps or internal changes.';
@@ -195,7 +214,8 @@ async function main() {
 
     // Free-model trial: notes for new public releases and issues (never on the first run).
     const aiNotes = (prev.ai_notes || []).filter((n) => new Date(n.at) >= keepFrom);
-    if (CF_TOKEN && CF_ACCOUNT && prev.checked_utc) {
+    const useCf = Boolean(CF_TOKEN && CF_ACCOUNT);
+    if ((useCf || GROQ_KEY) && prev.checked_utc) {
         const known = new Set(aiNotes.map((n) => n.key));
         const jobs = [];
         for (const [name, src] of Object.entries(sources)) {
@@ -210,11 +230,14 @@ async function main() {
             if (x.kind === 'issue' && !x.private && !known.has(key)) jobs.push({ key, at: x.at, system: ISSUE_NOTE, text: x.text });
         }
         for (const job of jobs.slice(0, AI_MAX_CALLS)) {
-            try {
-                aiNotes.unshift({ key: job.key, at: job.at, model: CF_MODEL, note: await askModel(job.system, job.text) });
-            } catch (e) {
-                errors.push(`${job.key}: ${e.message}`);
+            const note = { key: job.key, at: job.at };
+            if (useCf) {
+                try { note.cloudflare = await askCloudflare(job.system, job.text); } catch (e) { errors.push(`${job.key}: ${e.message}`); }
             }
+            if (GROQ_KEY) {
+                try { note.groq = await askGroq(job.system, job.text); } catch (e) { errors.push(`${job.key}: ${e.message}`); }
+            }
+            if (note.cloudflare || note.groq) aiNotes.unshift(note);
         }
     }
     for (const src of Object.values(sources)) for (const rel of src.releases) delete rel.text;
@@ -242,7 +265,7 @@ async function main() {
         sources,
         repos: Object.fromEntries(Object.entries(repoInfo).filter(([, v]) => !v.private)),
         private_repos: Object.keys(repoInfo).filter((k) => repoInfo[k].private),
-        ai_trial: Boolean(CF_TOKEN && CF_ACCOUNT),
+        ai_trial: { cloudflare: Boolean(CF_TOKEN && CF_ACCOUNT) && CF_MODEL, groq: Boolean(GROQ_KEY) && GROQ_MODEL },
         ai_notes: aiNotes,
         errors,
     };

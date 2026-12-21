@@ -8,7 +8,8 @@
 # Private repositories need the secret DIGEST_TOKEN (fine-grained, read-only);
 # without it only public repositories are covered, and the digest says so.
 # With CF_AI_TOKEN and CF_ACCOUNT_ID it also asks Cloudflare Workers AI (free plan, no
-# training on the content) for one-line notes on new public releases and issues.
+# training on the content) for one-line notes on new public releases and issues;
+# with GROQ_API_KEY, Groq answers the same jobs in parallel for comparison.
 name: GitHub digest
 
 on:
@@ -46,4 +47,6 @@ jobs:
           # Free-model trial (token proposal 12): Cloudflare Workers AI, public data only.
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          # Groq (not xAI's Grok) in parallel during the trial, to compare the notes.
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: node tools/github-digest.js
