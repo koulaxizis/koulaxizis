@@ -1,0 +1,28 @@
+# Checks updates.json on pull requests before it is merged (Π6.3, Desktop Claude folder
+# review, 2026-12-22): JSON, fields, date/displayDate, at most 280 characters with exactly
+# one link, at most 5 emoji tags. Unknown tags only warn. No AI model, no dependencies.
+name: Check updates.json
+
+on:
+  pull_request:
+    paths:
+      - 'updates.json'
+      - 'tools/check-updates.js'
+      - '.github/workflows/check-updates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Check updates.json
+        run: node tools/check-updates.js updates.json
