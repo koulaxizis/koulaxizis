@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "source": "GitHub Releases (asset download_count)",
   "projects": {
     "nulljsfx": {
       "name": "NULL JSFX",
       "repo": "koulaxizis/null-jsfx",
-      "downloads": 16701,
-      "releases": 26
+      "downloads": 17279,
+      "releases": 27
     },
     "noxpress": {
       "name": "Noxpress",
       "repo": "koulaxizis/noxpress",
-      "downloads": 2615,
-      "releases": 795
+      "downloads": 2648,
+      "releases": 807
     },
     "soffitta": {
       "name": "Soffitta",
       "repo": "koulaxizis/soffitta",
-      "downloads": 130,
+      "downloads": 132,
       "releases": 42
     }
   },
@@ -27,30 +27,30 @@
       "stars": 21,
       "forks": 0,
       "watchers": 0,
-      "version": "4.5",
-      "date": "2026-12-20"
+      "version": "4.6",
+      "date": "2026-12-21"
     },
     "oros": {
       "repo": "koulaxizis/oros",
       "stars": 1,
       "forks": 0,
       "watchers": 0,
-      "version": "10.61.00",
-      "date": "2026-12-21"
+      "version": "10.71.01",
+      "date": "2026-12-22"
     },
     "noxpress": {
       "repo": "koulaxizis/noxpress",
       "stars": 0,
       "forks": 0,
       "watchers": 0,
-      "date": "2026-12-20"
+      "date": "2026-12-22"
     },
     "waymark": {
       "repo": "koulaxizis/waymark",
       "stars": 0,
       "forks": 0,
       "watchers": 0,
-      "date": "2026-12-20"
+      "date": "2026-12-21"
     },
     "soffitta": {
       "repo": "koulaxizis/soffitta",
@@ -73,8 +73,8 @@
     }
   },
   "android": {
-    "manager": 603,
-    "all": 2907,
-    "via": 417
+    "manager": 627,
+    "all": 2982,
+    "via": 420
   }
 }
