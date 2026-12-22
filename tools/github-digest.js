@@ -388,6 +388,43 @@ async function checkSite(host) {
 
 // Monthly Groq notes for PAGES, days 1-3 Athens, one page per call, spaced for the
 // free tier's tokens-per-minute limit.
+// Tier 0 notes (Chris 2026-12-22: prefer no outside model when rules do the job): flags
+// found by plain rules in public text, so a routine reads the full text only when a flag
+// asks for it. Always on; the free models, when their keys are set, are only compared.
+const FLAG_WORDS = [
+    ['security', /\b(security|vulnerab\w*|exploit\w*|xss|csrf|rce)\b/i],
+    ['cve', /\bCVE-\d{4}-\d+\b|\bGHSA-[\w-]+\b/i],
+    ['breaking', /\bbreaking\b|\bincompatib\w*|\bBREAKING CHANGE/i],
+    ['deprecated', /\bdeprecat\w*/i],
+    ['removed', /\b(removed|drop(ped|s)? support)\b/i],
+    ['fix', /\b(fix(es|ed)?|bug ?fix\w*)\b/i],
+    ['beta', /\b(beta|alpha|rc\d*|pre-?release)\b/i],
+];
+const ISSUE_WORDS = [
+    ['bug', /\b(bug|crash\w*|error|fails?|broken|doesn'?t work|not working)\b|σφάλμα|δεν λειτουργ|κόλλησ|χαλασ/i],
+    ['request', /\b(feature|request|please add|would be (nice|great)|suggest\w*)\b|πρόταση|θα ήθελα|προσθήκη/i],
+    ['question', /\?\s*$|\b(how (do|can|to)|is it possible)\b|πώς|μπορώ να/im],
+    ['spam', /\b(casino|crypto|loan|viagra|seo services|backlinks?)\b/i],
+];
+function semverBump(tag, older) {
+    const v = (t) => (String(t || '').match(/(\d+)\.(\d+)(?:\.(\d+))?/) || []).slice(1).map((x) => Number(x || 0));
+    const a = v(tag); const b = v(older);
+    if (a.length < 2 || b.length < 2) return null;
+    if (a[0] !== b[0]) return 'major';
+    if (a[1] !== b[1]) return 'minor';
+    return a[2] !== b[2] ? 'patch' : null;
+}
+function ruleNote(job) {
+    const text = String(job.text || '');
+    const words = job.system === ISSUE_NOTE ? ISSUE_WORDS : FLAG_WORDS;
+    const flags = words.filter(([, re]) => re.test(text)).map(([name]) => name);
+    const greek = (text.match(/[\u0370-\u03ff\u1f00-\u1fff]/g) || []).length;
+    const latin = (text.match(/[A-Za-z]/g) || []).length;
+    const note = { flags, lang: greek > latin / 3 ? 'el' : 'en', chars: text.length };
+    if (job.bump) note.bump = job.bump;
+    return note;
+}
+
 async function pageNotes(ext, prev, now, errors) {
     const athens = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Athens' }));
     if (athens.getDate() > 3) return;
@@ -397,11 +434,15 @@ async function pageNotes(ext, prev, now, errors) {
         const before = (prev.pages || {})[url] || {};
         if (before.month === month) continue;
         try {
-            if (!first) await sleep(20000);
-            first = false;
             const text = plainText(await fetchText(url)).slice(0, 8000);
-            const note = await askGroq(PAGE_NOTE, `Previous note (${before.month || 'none'}): ${before.note || 'none'}\n\nPage ${url}:\n${text}`, 5);
-            ext.pages[url] = { for: 'Γλαρόλυκοι', month, note, hash: hash(text), changed: Boolean(before.hash && before.hash !== hash(text)) };
+            const dates = [...new Set(text.match(/\b\d{1,2}[./]\d{1,2}[./](?:20)?\d{2}\b|\b\d{1,2}\s+(?:Ιαν|Φεβ|Μαρ|Απρ|Μαΐ|Μαι|Ιουν|Ιουλ|Αυγ|Σεπ|Οκτ|Νοε|Δεκ|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[\p{L}]*\.?\s+20\d{2}\b/giu) || [])].slice(0, 12);
+            const page = { for: 'Γλαρόλυκοι', month, hash: hash(text), changed: Boolean(before.hash && before.hash !== hash(text)), dates };
+            if (GROQ_KEY) {
+                if (!first) await sleep(20000);
+                page.note = await askGroq(PAGE_NOTE, `Previous note (${before.month || 'none'}): ${before.note || 'none'}\n\nPage ${url}:\n${text}`, 5);
+            }
+            first = false;
+            ext.pages[url] = page;
         } catch (e) {
             errors.push(`page ${url}: ${e.message}`);
         }
@@ -497,39 +538,46 @@ async function main() {
     // budget stays new and is done in a later run.
     const aiNotes = (prev.ai_notes || []).filter((n) => new Date(n.at) >= keepFrom);
     const useCf = Boolean(CF_TOKEN && CF_ACCOUNT);
-    if ((useCf || GROQ_KEY) && prev.checked_utc) {
+    if (prev.checked_utc) {
         const known = new Set(aiNotes.map((n) => n.key));
         const jobs = [];
+        const modelJobs = [];
         for (const x of fresh) {
             const key = `issue:${x.repo}#${x.number}`;
             if (x.kind === 'issue' && !x.private && !known.has(key)) jobs.push({ key, at: x.at, system: ISSUE_NOTE, text: x.text });
         }
         for (const job of ext.jobs) if (!known.has(job.key)) jobs.push(job); // changelogs, upstream: few and asked for
         for (const [name, src] of Object.entries(sources)) {
-            for (const rel of src.releases) {
+            src.releases.forEach((rel, i) => {
                 const key = `release:${name}:${rel.tag}`;
-                if (rel.published_at && new Date(rel.published_at) >= keepFrom && !known.has(key)) jobs.push({ key, at: rel.published_at, system: RELEASE_NOTE, text: rel.text });
-            }
+                const prefix = (t) => String(t || '').replace(/\d.*$/, ''); // e.g. "snap-v" in "snap-v1.1.0"
+                const older = src.releases.slice(i + 1).find((r) => prefix(r.tag) === prefix(rel.tag));
+                const bump = older ? semverBump(rel.tag, older.tag) : null;
+                if (rel.published_at && new Date(rel.published_at) >= keepFrom && !known.has(key)) jobs.push({ key, at: rel.published_at, system: RELEASE_NOTE, text: rel.text, bump });
+            });
         }
-        for (const job of jobs.slice(0, AI_MAX_CALLS)) {
-            const note = { key: job.key, at: job.at };
+        jobs.forEach((job, i) => {
+            const note = { key: job.key, at: job.at, rules: ruleNote(job) };
             if (job.for) note.for = job.for;
+            aiNotes.unshift(note);
+            if (i < AI_MAX_CALLS && (useCf || GROQ_KEY)) modelJobs.push([job, note]);
+        });
+        for (const [job, note] of modelJobs) {
             if (useCf) {
                 try { note.cloudflare = await askCloudflare(job.system, job.text); } catch (e) { errors.push(`${job.key}: ${e.message}`); }
             }
             if (GROQ_KEY) {
                 try { note.groq = await askGroq(job.system, job.text); } catch (e) { errors.push(`${job.key}: ${e.message}`); }
             }
-            if (note.cloudflare || note.groq) aiNotes.unshift(note);
         }
-        if (jobs.length > AI_MAX_CALLS) errors.push(`ai: ${jobs.length - AI_MAX_CALLS} notes wait for the next run`);
+        if ((useCf || GROQ_KEY) && jobs.length > AI_MAX_CALLS) errors.push(`ai: ${jobs.length - AI_MAX_CALLS} notes wait for the next run`);
     }
     // A changelog entry with a note is no longer pending.
     const noted = new Set(aiNotes.map((n) => n.key));
     for (const [key, c] of Object.entries(ext.changelogs)) {
         c.pending = (c.pending || []).filter((t) => !noted.has(`changelog:${key}:${hash(t)}`));
     }
-    if (GROQ_KEY) await pageNotes(ext, prevExt, now, errors);
+    await pageNotes(ext, prevExt, now, errors);
     delete ext.jobs;
     for (const src of Object.values(sources)) for (const rel of src.releases) delete rel.text;
     for (const x of fresh) delete x.text;
