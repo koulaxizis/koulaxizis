@@ -14,7 +14,7 @@ const file = process.argv[2] || path.join(__dirname, '..', 'updates.json');
 const MAX_CHARS = 280;
 const MAX_TAGS = 5;
 // Fixed project emoji (instruction 7), compared without the variation selector U+FE0F.
-const KNOWN_TAGS = ['🌙', '🎚', '⛰', '🧭', '🧰', '📚', '👤'];
+const KNOWN_TAGS = ['🌙', '🎚', '⛰', '🧭', '🧰', '📚', '👤', '❄', '🧸', '🪶', '🏴‍☠', '🎧', '🎲'];
 const MONTHS = ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου',
     'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου'];
 
