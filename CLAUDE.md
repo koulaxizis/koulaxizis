@@ -14,7 +14,7 @@ Short house rules for AI assistants and anyone editing this repo. The owner is C
 ## Updates feed
 - Updates go only in `updates.json`, newest first. `feed.xml` and `updates-archive.json` are written by `generate-rss.yml` (with `rotate-updates.js`): never edit them by hand. That workflow may push to the PR branch, so pull before further commits.
 - An entry is `{"date": "YYYY-MM-DDTHH:MM:SS", "displayDate": "D <Greek month in genitive> YYYY, HH:MM", "content": "…", "tags": ["…"]}`, Athens time, Greek, at most 280 characters including exactly one link, at most 5 emoji tags.
-- Fixed emoji: 🌙 Noxpress, 🎚️ NULL JSFX, ⛰️ orOS, 🧭 Waymark, 🧰 Soffitta, 📚 Γλαρόλυκοι, 👤 koulaxizis.gr.
+- Fixed emoji: 🌙 Noxpress, 🎚️ NULL JSFX, ⛰️ orOS, 🧭 Waymark, 🧰 Soffitta, 📚 Γλαρόλυκοι, 👤 koulaxizis.gr, ❄️ Frigoplus, 🧸 TheBabyLand, 🪶 Lexifly, 🏴‍☠️ Pmail, 🎧 Audio Works, 🎲 Tablo.
 - `node tools/check-updates.js` checks all of this; `check-updates.yml` runs it on every PR that touches `updates.json`.
 - Never Ko-fi, in any form. Never restore removed older updates.
 
