@@ -882,3 +882,38 @@ if (designerReload) {
         window.location.reload();
     });
 }
+
+// ========================================
+// === PRESENTATION VIDEOS (one shared dialog) ===
+// ========================================
+// Cards with data-video open their self-hosted MP4 here. Without JS (or without <dialog>) the link opens the file itself.
+(function () {
+    const dlg = document.getElementById('vidDialog');
+    const player = document.getElementById('vidPlayer');
+    const title = document.getElementById('vidTitle');
+    const closeBtn = document.getElementById('vidClose');
+    if (!dlg || !player || typeof dlg.showModal !== 'function') return;
+    let opener = null;
+    document.querySelectorAll('a[data-video]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            opener = link;
+            title.textContent = link.getAttribute('data-video-title') || 'Βίντεο';
+            player.src = link.getAttribute('href');
+            dlg.showModal();
+            const p = player.play();
+            if (p && p.catch) p.catch(() => { /* the visitor presses play */ });
+        });
+    });
+    function stop() {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+    }
+    closeBtn.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+        stop();
+        if (opener) opener.focus();
+    });
+})();

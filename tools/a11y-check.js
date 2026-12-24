@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const PAGES = ['/', '/card/', '/support/', '/work-with-me/', '/privacy/', '/404.html'];
+const PAGES = ['/', '/card/', '/support/', '/work-with-me/', '/privacy/', '/media-kit/', '/404.html'];
 const VIEWS = [
   { name: 'desktop-light', viewport: { width: 1280, height: 800 }, colorScheme: 'light' },
   { name: 'desktop-dark', viewport: { width: 1280, height: 800 }, colorScheme: 'dark' },

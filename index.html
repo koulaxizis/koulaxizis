@@ -69,15 +69,15 @@
     <meta name="twitter:image" content="https://koulaxizis.gr/og-image.webp">
 
     <!-- Performance Optimization -->
-    <link rel="preload" href="style.css?v=3.91" as="style">
-    <link rel="preload" href="script.js?v=3.91" as="script">
+    <link rel="preload" href="style.css?v=3.92" as="style">
+    <link rel="preload" href="script.js?v=3.92" as="script">
     <link rel="preload" href="avatar.webp" as="image">
 
     <!-- Fonts, self-hosted (Ubuntu Mono). Icons are an SVG sprite, assets/icons.svg (Font Awesome Free 6.5.1 icons, CC BY 4.0) -->
     <!-- Sets the saved theme before first paint (no dark flash for light-theme visitors) -->
     <script src="/card/theme-init.js"></script>
     <link rel="stylesheet" href="assets/fonts/ubuntu-mono/ubuntu-mono.css?v=3.80">
-    <link rel="stylesheet" href="style.css?v=3.91">
+    <link rel="stylesheet" href="style.css?v=3.92">
 
     <!-- Critical CSS for above-the-fold -->
     <style>
@@ -85,7 +85,7 @@
         .skip-link:not(:focus):not(:active) { clip: rect(0 0 0 0); position: absolute; }
         @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
     </style>
-    <noscript><link rel="stylesheet" href="style.css?v=3.91"></noscript>
+    <noscript><link rel="stylesheet" href="style.css?v=3.92"></noscript>
 
     <!-- Schema.org Structured Data with AI-Optimization -->
     <script type="application/ld+json">
@@ -267,7 +267,7 @@
         <div class="avatar" id="avatarWrapper">
             <img id="avatarImg" itemprop="image" src="avatar.webp" alt="Χρήστος Κουλαξίζης - Προφίλ" width="120" height="120" loading="eager" fetchpriority="high" decoding="async">
         </div>
-        <h1 itemprop="name">Χρήστος Κουλαξίζης</h1>
+        <h1 itemprop="name">Χρήστος <mark>Κουλαξίζης</mark></h1>
         <p class="subtitle" itemprop="jobTitle">Συγγραφέας&nbsp;· Μουσικός&nbsp;· Εκδότης&nbsp;· Παραγωγός&nbsp;· Ηχολήπτης&nbsp;· Σχεδιαστής ιστοσελίδων &amp; web εφαρμογών</p>
         <p class="tagline" lang="en">Netizen · Open-Sourcerer · Creative Commoner · AI Tamer</p>
         <div class="project-chips" role="navigation" aria-label="Τα projects μου">
@@ -357,6 +357,7 @@
                 <section id="open-source" aria-labelledby="open-source-heading">
                     <h2 id="open-source-heading">Open source</h2>
                     <p class="oss-intro">Πέντε δωρεάν projects ανοικτού κώδικα (MIT), χωρίς διαφημίσεις και χωρίς tracking.</p>
+                    <img class="oss-family" src="assets/projects/family-960.webp" width="960" height="300" alt="Τα εικονίδια των NULL JSFX, orOS, Noxpress, Waymark και Soffitta στη σειρά" loading="lazy" decoding="async">
                     <p class="oss-totals" data-oss-totals>
                         <span><svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#cubes"></use></svg> <strong>5</strong> projects</span>
                         <span><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#download"></use></svg> <strong class="oss-downloads">18.272</strong> λήψεις στο GitHub</span>
@@ -365,6 +366,9 @@
                     <ul class="portfolio-list">
                 <!-- orOS -->
                 <li class="portfolio-item" id="project-oros">
+                    <span class="project-shot">
+                        <img src="assets/projects/oros.webp" width="560" height="350" alt="Η επιφάνεια εργασίας του orOS με το μενού εφαρμογών ανοιχτό και την κάρτα «Πρώτα βήματα»" loading="lazy" decoding="async">
+                    </span>
                     <a href="https://useoros.online" target="_blank" rel="noopener noreferrer" class="no-underline-link">
                         <span class="project-name"><svg class="icon" viewBox="0 0 640 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#laptop-code"></use></svg> orOS</span>
                     </a>
@@ -386,6 +390,10 @@
                 </li>
                 <!-- NULL JSFX - Audio plugins -->
                 <li class="portfolio-item" id="project-nulljsfx">
+                    <a class="project-shot has-video" href="/assets/video/nulljsfx-trailer.mp4" data-video data-video-title="NULL JSFX" aria-label="Βίντεο παρουσίασης: NULL JSFX">
+                        <img src="assets/projects/nulljsfx.webp" width="560" height="350" alt="Τα πρόσθετα του NULL JSFX ως οικογένεια μονάδων hardware, 3D render" loading="lazy" decoding="async">
+                        <span class="play-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 384 512"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg> Βίντεο</span>
+                    </a>
                     <a href="https://nulljsfx.tech" target="_blank" rel="noopener noreferrer" class="no-underline-link">
                         <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#sliders"></use></svg> NULL JSFX</span>
                     </a>
@@ -410,6 +418,10 @@
                 </li>
                 <!-- noxpress - WordPress Plugin Ecosystem -->
                 <li class="portfolio-item" id="project-noxpress">
+                    <a class="project-shot has-video" href="/assets/video/noxpress-hub.mp4" data-video data-video-title="Noxpress" aria-label="Βίντεο παρουσίασης: Noxpress">
+                        <img src="assets/projects/noxpress.webp" width="560" height="350" alt="Το Noxpress Hub στο WordPress admin: κάθε plugin με την έκδοσή του και κουμπί εγκατάστασης" loading="lazy" decoding="async">
+                        <span class="play-badge" aria-hidden="true"><svg class="icon" viewBox="0 0 384 512"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg> Βίντεο</span>
+                    </a>
                     <a href="https://noxpress.tech" target="_blank" rel="noopener noreferrer" class="no-underline-link">
                         <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#brand-wordpress"></use></svg> Noxpress</span>
                     </a>
@@ -435,6 +447,9 @@
                 </li>
                 <!-- Waymark - AV and conference tools -->
                 <li class="portfolio-item" id="project-waymark">
+                    <span class="project-shot">
+                        <img src="assets/projects/waymark.webp" width="560" height="350" alt="Η πρώτη οθόνη του Waymark Remote: σκανάρισμα QR για σύνδεση με τον Agent" loading="lazy" decoding="async">
+                    </span>
                     <a href="https://waymarked.site" target="_blank" rel="noopener noreferrer" class="no-underline-link">
                         <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#signs-post"></use></svg> Waymark</span>
                     </a>
@@ -456,6 +471,9 @@
                 </li>
                 <!-- Soffitta - small desktop tools -->
                 <li class="portfolio-item" id="project-soffitta">
+                    <span class="project-shot">
+                        <img src="assets/projects/soffitta.webp" width="560" height="350" alt="Το Soffitta Hub με τη λίστα των εργαλείων και κουμπί λήψης για το καθένα" loading="lazy" decoding="async">
+                    </span>
                     <a href="https://soffitta.site" target="_blank" rel="noopener noreferrer" class="no-underline-link">
                         <span class="project-name"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#gear"></use></svg> Soffitta</span>
                     </a>
@@ -501,12 +519,42 @@
                 <!-- Section: Books -->
                 <section id="books" aria-labelledby="books-heading" itemscope itemtype="https://schema.org/WebPageElement">
                     <h2 id="books-heading">Βιβλία</h2>
-                    <ul>
-                        <li><span class="year">2026</span> <a href="https://glarolykoi.net/product/istories-apo-ti-lypi/" target="_blank" rel="noopener noreferrer">Ιστορίες από τη λύπη</a></li>
-                        <li><span class="year">2023</span> <a href="https://glarolykoi.net/product/to-koritsi/" target="_blank" rel="noopener noreferrer">Το Κορίτσι</a></li>
-                        <li><span class="year">2022</span> <a href="https://glarolykoi.net/product/poiimata-thanatoy/" target="_blank" rel="noopener noreferrer">Ποιήματα Θανάτου</a></li>
-                        <li><span class="year">2021</span> <a href="https://glarolykoi.net/product/laky-to-adespotaki/" target="_blank" rel="noopener noreferrer">Λάκυ το αδεσποτάκι</a></li>
-                        <li><span class="year">2021</span> <a href="https://glarolykoi.net/product/o-kyr-fotis/" target="_blank" rel="noopener noreferrer">Ο κυρ-Φώτης</a></li>
+                    <ul class="book-grid">
+                        <li>
+                            <a href="https://glarolykoi.net/product/istories-apo-ti-lypi/" target="_blank" rel="noopener noreferrer" class="book-link">
+                                <span class="book3d"><img src="assets/books/istories-apo-ti-lypi.webp" width="214" height="320" alt="Εξώφυλλο: Ιστορίες από τη λύπη" loading="lazy" decoding="async"></span>
+                                <span class="book-title">Ιστορίες από τη λύπη</span>
+                                <span class="year">2026</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://glarolykoi.net/product/to-koritsi/" target="_blank" rel="noopener noreferrer" class="book-link">
+                                <span class="book3d"><img src="assets/books/to-koritsi.webp" width="238" height="320" alt="Εξώφυλλο: Το Κορίτσι" loading="lazy" decoding="async"></span>
+                                <span class="book-title">Το Κορίτσι</span>
+                                <span class="year">2023</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://glarolykoi.net/product/poiimata-thanatoy/" target="_blank" rel="noopener noreferrer" class="book-link">
+                                <span class="book3d"><img src="assets/books/poiimata-thanatoy.webp" width="226" height="320" alt="Εξώφυλλο: Ποιήματα Θανάτου" loading="lazy" decoding="async"></span>
+                                <span class="book-title">Ποιήματα Θανάτου</span>
+                                <span class="year">2022</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://glarolykoi.net/product/laky-to-adespotaki/" target="_blank" rel="noopener noreferrer" class="book-link">
+                                <span class="book3d wide"><img src="assets/books/laky-to-adespotaki.webp" width="451" height="320" alt="Εξώφυλλο: Λάκυ το αδεσποτάκι" loading="lazy" decoding="async"></span>
+                                <span class="book-title">Λάκυ το αδεσποτάκι</span>
+                                <span class="year">2021</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://glarolykoi.net/product/o-kyr-fotis/" target="_blank" rel="noopener noreferrer" class="book-link">
+                                <span class="book3d wide"><img src="assets/books/o-kyr-fotis.webp" width="489" height="320" alt="Εξώφυλλο: Ο κυρ-Φώτης" loading="lazy" decoding="async"></span>
+                                <span class="book-title">Ο κυρ-Φώτης</span>
+                                <span class="year">2021</span>
+                            </a>
+                        </li>
                     </ul>
                     <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--secondary-text);">
                         Όλα τα βιβλία μου κυκλοφορούν αποκλειστικά από τις <a href="https://glarolykoi.net" target="_blank" rel="noopener noreferrer">Ανεξάρτητες Εκδόσεις Γλαρόλυκοι</a> σε ψηφιακή και έντυπη μορφή. Μπορείτε να τα βρείτε στο κατάστημα των εκδόσεων ή να τα ζητήσετε σε οποιοδήποτε βιβλιοπωλείο.
@@ -894,6 +942,14 @@
     <button id="backToTop" aria-label="Πήγαινε στην κορυφή της σελίδας" title="Επιστροφή στην κορυφή">↑</button>
 	        
 		<!-- Footer -->
+    <dialog class="vid-dialog" id="vidDialog" aria-labelledby="vidTitle">
+        <div class="vid-head">
+            <h2 id="vidTitle">Βίντεο</h2>
+            <button type="button" class="vid-close" id="vidClose" aria-label="Κλείσιμο βίντεο">✕</button>
+        </div>
+        <video id="vidPlayer" controls playsinline preload="none"></video>
+    </dialog>
+
     <footer itemscope itemtype="https://schema.org/WPFooter">
         <div class="footer-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
             <div class="footer-left" style="flex: 1; text-align: left; margin-right: auto;">
@@ -901,7 +957,7 @@
                     <span>Σχεδιασμός: <a href="#" id="designerReload" style="cursor: pointer;" aria-label="Χρήστος Κουλαξίζης: hard refresh της σελίδας" itemprop="author">Χρήστος Κουλαξίζης</a></span>
                     <span style="color: var(--border-color); margin: 0 0.5rem;">•</span>
                     <span style="font-size: 0.8rem; color: var(--secondary-text); white-space: nowrap;">
-                        <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#code-branch"></use></svg> V3.91 | 24/12/2026
+                        <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#code-branch"></use></svg> V3.92 | 24/12/2026
                     </span>
                 </p>
             </div>
@@ -909,6 +965,9 @@
             <div class="footer-right" style="display: flex; gap: 1rem; align-items: center;">
                 <a href="/card/" class="btn-admin" aria-label="Κάρτα επαφής" title="Κάρτα επαφής">
                     <svg class="icon" viewBox="0 0 576 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#address-card-regular"></use></svg> Κάρτα
+                </a>
+                <a href="/media-kit/" class="btn-admin" aria-label="Media kit: λογότυπα, φωτογραφία και βιογραφικό" title="Media kit">
+                    <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#palette"></use></svg> Media kit
                 </a>
                 <a href="/privacy/" class="btn-admin" aria-label="Νομικά &amp; απόρρητο: νομικά στοιχεία και απόρρητο" title="Νομικά στοιχεία και απόρρητο">
                     <svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#shield-halved"></use></svg> Νομικά &amp; απόρρητο
@@ -1017,7 +1076,7 @@
     </footer>
 
     <!-- External JavaScript -->
-    <script src="script.js?v=3.91"></script>
+    <script src="script.js?v=3.92"></script>
 
 </body>
 </html>

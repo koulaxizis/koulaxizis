@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="/assets/fonts/ubuntu-mono/ubuntu-mono.css">
+<script src="/card/theme-init.js"></script>
+<title>Media kit · Χρήστος Κουλαξίζης</title>
+<meta name="description" content="Λογότυπα των πέντε δωρεάν projects, φωτογραφία, σύντομο βιογραφικό σε ελληνικά και αγγλικά και wallpaper, για δημοσιογράφους, εκδηλώσεις και συνεργάτες.">
+<link rel="canonical" href="https://koulaxizis.gr/media-kit/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Media kit · Χρήστος Κουλαξίζης">
+<meta property="og:description" content="Λογότυπα, φωτογραφία, βιογραφικό και wallpaper για δημοσιογράφους, εκδηλώσεις και συνεργάτες.">
+<meta property="og:url" content="https://koulaxizis.gr/media-kit/">
+<meta property="og:image" content="https://koulaxizis.gr/media-kit/five-projects-wallpaper.jpg">
+<meta property="og:site_name" content="koulaxizis.gr">
+<meta name="theme-color" content="#0d0d0d">
+<style>
+:root {
+	--bg: #0d0d0d;
+	--surface: #1a1a1a;
+	--border: #333333;
+	--text: #e8e8e8;
+	--muted: #a0a0a0;
+	--heading: #f2f2f2;
+	--accent: #bb86fc;
+	--link: #bb86fc;
+	--on-accent: #0d0d0d;
+	--font: 'Ubuntu Mono', monospace, system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+	background: var(--bg);
+	color: var(--text);
+	font: 16px/1.65 var(--font);
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+header { padding: 64px 0 36px; }
+.header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.wordmark { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 700; letter-spacing: -0.02em; color: var(--heading); text-decoration: none; }
+.wordmark .dot { color: var(--accent); }
+h1 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 650; color: var(--heading); margin-top: 18px; letter-spacing: -0.01em; }
+.intro { color: var(--muted); margin-top: 10px; font-size: 1.05rem; max-width: 38em; }
+.lang-toggle {
+	flex-shrink: 0; margin-top: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+	color: var(--link); font: 600 0.8rem/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase;
+	padding: 9px 14px; cursor: pointer; min-height: 36px;
+}
+.lang-toggle:hover { border-color: var(--accent); }
+section { padding: 28px 0; border-top: 1px solid var(--border); }
+h2 { font-size: 1.3rem; font-weight: 600; color: var(--heading); margin-bottom: 6px; }
+h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 22px 0 10px; font-weight: 600; }
+section > p { max-width: 42em; }
+.note { color: var(--muted); font-size: 0.92rem; margin-top: 14px; }
+.products { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.product-link {
+	display: flex; flex-direction: column; gap: 4px; height: 100%; text-decoration: none; color: var(--text);
+	background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; transition: border-color .15s ease;
+}
+.product-link:hover { border-color: var(--accent); }
+.product-link img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; background: #ece8e1; display: block; margin-bottom: 8px; }
+.product-name { font-weight: 600; color: var(--heading); }
+.product-price { color: var(--muted); font-size: 0.92rem; }
+.actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+	display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border-radius: 6px; text-decoration: none;
+	font-size: 0.92rem; font-weight: 500; border: 1px solid var(--border); color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--link); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { filter: brightness(1.1); color: var(--on-accent); }
+.services { list-style: none; margin-top: 12px; max-width: 34em; }
+.services li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.services .price { color: var(--muted); white-space: nowrap; }
+.free { margin-top: 4px; padding: 18px 20px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--surface); }
+footer { margin-top: 24px; padding: 24px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; text-align: center; }
+footer a { color: var(--link); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer p + p { margin-top: 6px; }
+@media (max-width: 640px) {
+	body { padding: 0 16px; }
+	header { padding: 40px 0 28px; }
+	.products { gap: 8px; }
+	.product-link { padding: 7px; font-size: 0.85rem; }
+	.product-link img { margin-bottom: 4px; }
+	.product-price { font-size: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+html.light-mode {
+	--bg: #ffffff;
+	--surface: #f5f5f5;
+	--border: #e0e0e0;
+	--text: #1a1a1a;
+	--muted: #555555;
+	--heading: #111111;
+	--accent: #6200ee;
+	--link: #6200ee;
+	--on-accent: #ffffff;
+}
+h3 { text-transform: none; letter-spacing: 0.02em; font-size: 0.95rem; }
+
+.doc p, .doc li { max-width: 42em; }
+.doc p + p { margin-top: 10px; }
+.doc ul { margin: 10px 0 0 1.3em; }
+.doc li { padding: 2px 0; }
+.doc .box { margin-top: 14px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.doc .box p + p { margin-top: 4px; }
+.doc .links { margin-top: 10px; }
+.updated { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+/* Phones and large text (V3.47): nothing may push the page wider than the screen,
+ * and every tap target is at least 24 px (44 px on touch screens). */
+.header-row > div { min-width: 0; }
+.wordmark, h1, h2, h3, p, li, .product-name, .product-price { overflow-wrap: anywhere; }
+.products { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5em), 1fr)); }
+.lang-toggle { min-height: 44px; min-width: 44px; }
+footer a, .links a { display: inline-block; min-height: 24px; }
+@media (pointer: coarse) {
+	footer a, .links a { min-height: 44px; padding: 10px 2px; }
+	.btn { min-height: 44px; }
+}
+@media (max-width: 400px) {
+	.wordmark { font-size: 1.6rem; }
+	.header-row { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+	.lang-toggle { align-self: flex-end; margin-top: 0; }
+	.services li { flex-direction: column; gap: 2px; }
+	.services .price { white-space: normal; }
+}
+
+.kit-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 16px; }
+.kit-item { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.kit-item img { display: block; width: 72px; height: 72px; object-fit: contain; }
+.kit-item.wide img { width: 100%; height: auto; }
+.kit-item .name { font-weight: 600; color: var(--heading); }
+.kit-item a { font-size: 0.9rem; }
+.photo { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.photo img { width: 160px; height: 160px; border-radius: 50%; border: 1px solid var(--border); }
+.wallpaper img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); margin-top: 14px; display: block; }
+.bio { margin-top: 14px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); max-width: 46em; }
+.bio + .bio { margin-top: 10px; }
+.bio h3 { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+
+<header>
+	<div class="header-row">
+		<div>
+			<a class="wordmark" href="/">koulaxizis<wbr><span class="dot">.</span>gr</a>
+			<h1>Media kit</h1>
+			<p class="intro">Ό,τι χρειάζεται ένα άρθρο, μια εκδήλωση ή μια παρουσίαση: φωτογραφία, σύντομο βιογραφικό και τα λογότυπα των πέντε δωρεάν projects. Όλα τα αρχεία κατεβαίνουν από εδώ, χωρίς εγγραφή.</p>
+		</div>
+	</div>
+</header>
+
+<main>
+	<section id="photo" aria-labelledby="t-photo">
+		<h2 id="t-photo">Φωτογραφία</h2>
+		<div class="photo">
+			<img src="chris-koulaxizis.webp" width="512" height="512" alt="Ο Χρήστος Κουλαξίζης">
+			<p><a href="chris-koulaxizis.webp" download>Λήψη φωτογραφίας (WebP, 512 × 512)</a></p>
+		</div>
+	</section>
+
+	<section id="bio" aria-labelledby="t-bio">
+		<h2 id="t-bio">Σύντομο βιογραφικό</h2>
+		<div class="bio">
+			<h3>Ελληνικά</h3>
+			<p>Ο Χρήστος Κουλαξίζης γεννήθηκε στην Αθήνα το 1984. Είναι ηχολήπτης, συγγραφέας και ο δημιουργός των Ανεξάρτητων Εκδόσεων Γλαρόλυκοι. Υποστηρίζει την ανοικτή κουλτούρα και τις ελεύθερες άδειες χρήσης και φτιάχνει πέντε δωρεάν projects ανοικτού κώδικα: το orOS, ένα λειτουργικό σύστημα στον browser, τα NULL JSFX, πρόσθετα ήχου για μίξη, το Noxpress, plugins για WordPress και WooCommerce, το Waymark, εργαλεία για ηχοληψία και συνέδρια, και το Soffitta, μικρά εργαλεία για τον υπολογιστή.</p>
+		</div>
+		<div class="bio" lang="en">
+			<h3>English</h3>
+			<p>Christos Koulaxizis was born in Athens in 1984. He is a sound engineer, a writer and the founder of the independent publisher Ανεξάρτητες Εκδόσεις Γλαρόλυκοι. He supports open culture and free licences, and makes five free, open-source projects: orOS, an operating system in the browser; NULL JSFX, audio plugins for mixing; Noxpress, plugins for WordPress and WooCommerce; Waymark, tools for sound engineering and conferences; and Soffitta, small desktop tools.</p>
+		</div>
+	</section>
+
+	<section id="logos" aria-labelledby="t-logos">
+		<h2 id="t-logos">Λογότυπα των projects</h2>
+		<p>Κάθε project έχει δικά του χρώματα. Χρησιμοποίησε τα λογότυπα όπως είναι, χωρίς αλλαγές στα χρώματα ή στις αναλογίες. Για περισσότερα αρχεία, δες το media kit κάθε project.</p>
+		<ul class="kit-grid">
+			<li class="kit-item"><img src="oros.png" width="512" height="512" alt="Λογότυπο orOS"><span class="name">orOS</span><a href="oros.png" download>PNG</a><a href="https://useoros.online/media-kit/">Media kit του orOS</a></li>
+			<li class="kit-item wide"><img src="null-jsfx.svg" width="320" height="80" alt="Λογότυπο NULL JSFX"><span class="name">NULL JSFX</span><a href="null-jsfx.svg" download>SVG</a><a href="https://nulljsfx.tech/media-kit/">Media kit του NULL JSFX</a></li>
+			<li class="kit-item"><img src="noxpress.svg" width="64" height="64" alt="Λογότυπο Noxpress"><span class="name">Noxpress</span><a href="noxpress.svg" download>SVG</a><a href="https://noxpress.tech/#media-kit">Media kit του Noxpress</a></li>
+			<li class="kit-item"><img src="waymark.svg" width="64" height="64" alt="Λογότυπο Waymark"><span class="name">Waymark</span><a href="waymark.svg" download>SVG</a><a href="https://waymarked.site/media-kit/">Media kit του Waymark</a></li>
+			<li class="kit-item"><img src="soffitta.svg" width="64" height="64" alt="Λογότυπο Soffitta"><span class="name">Soffitta</span><a href="soffitta.svg" download>SVG</a><a href="https://soffitta.site/media-kit/">Media kit του Soffitta</a></li>
+		</ul>
+	</section>
+
+	<section id="wallpaper" class="wallpaper" aria-labelledby="t-wallpaper">
+		<h2 id="t-wallpaper">Τα πέντε projects μαζί</h2>
+		<img src="five-projects-wallpaper.jpg" width="960" height="540" alt="Τα εικονίδια των NULL JSFX, orOS, Noxpress, Waymark και Soffitta στη σειρά, σε σκούρο φόντο">
+		<p class="note"><a href="five-projects-wallpaper.jpg" download>Λήψη εικόνας (JPG, 960 × 540)</a></p>
+	</section>
+
+	<section id="contact" aria-labelledby="t-contact">
+		<h2 id="t-contact">Επικοινωνία</h2>
+		<p>Για συνεντεύξεις, εκδηλώσεις και άλλα αρχεία: <a href="mailto:koulaxizis@glarolykoi.net">koulaxizis@glarolykoi.net</a>.</p>
+	</section>
+</main>
+
+<footer>
+	<p><a href="/">koulaxizis.gr</a> · <a href="/privacy/">Νομικά &amp; απόρρητο</a></p>
+</footer>
+</body>
+</html>

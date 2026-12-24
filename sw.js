@@ -1,11 +1,11 @@
 // sw.js - Διορθωμένη έκδοση με ασφάλεια promises
-const CACHE_NAME = 'koulaxizis-v54'; // Αύξηση έκδοσης σε κάθε αλλαγή cached αρχείων
+const CACHE_NAME = 'koulaxizis-v55'; // Αύξηση έκδοσης σε κάθε αλλαγή cached αρχείων
 const urlsToCache = [
   '/',
   '/index.html',
   // Same URLs (with ?v=) as the pages request them, so offline matches work.
-  '/style.css?v=3.91',
-  '/script.js?v=3.91',
+  '/style.css?v=3.92',
+  '/script.js?v=3.92',
   '/assets/fonts/ubuntu-mono/ubuntu-mono.css?v=3.80',
   '/assets/icons.svg?v=3.80',
   '/icon-192.webp',
@@ -58,6 +58,9 @@ self.addEventListener('fetch', (event) => {
   // Same origin only: requests to other sites (e.g. the GitHub API from admin.html)
   // go straight to the network and are never cached here.
   if (requestUrl.origin !== self.location.origin) return;
+
+  // Videos go straight to the network: players ask for byte ranges (206), which the cache cannot answer.
+  if (/\.(mp4|webm)$/.test(requestUrl.pathname) || event.request.headers.has('range')) return;
 
   // --- HTML Files: Network First, falling back to cache ---
   if (requestUrl.pathname.endsWith('/') || 

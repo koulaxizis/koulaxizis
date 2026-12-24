@@ -17,6 +17,7 @@
 - [Support](https://koulaxizis.gr/support/): how to support the free projects: project merch on glarolykoi.net, a one-time donation, paid services. Nothing is unlocked by paying; the projects stay free.
 - [Work with me](https://koulaxizis.gr/work-with-me/): paid services (custom apps, plugins, audio effects, WordPress work), contact by e-mail, payment only after agreeing on the work.
 - [Digital card](https://koulaxizis.gr/card/): contact card with QR code and vCard.
+- [Media kit](https://koulaxizis.gr/media-kit/): photo, short bio in Greek and English, logos of the five projects and a wallpaper of them together.
 - [Privacy](https://koulaxizis.gr/privacy/): no cookies, no analytics, no third-party requests.
 
 ## Books and music

@@ -1139,6 +1139,185 @@ footer a {
 }
 
 /* ======================================== */
+/* === DESIGN EXCHANGE 2026-12 (Π2-Π5, Π7) === */
+/* ======================================== */
+/* Π5 highlighter stroke under the surname (idea from Soffitta), in our own accent */
+h1 mark {
+    background: linear-gradient(transparent 62%, rgba(187, 134, 252, 0.32) 62%);
+    color: inherit;
+    padding: 0 0.08em;
+    border-radius: 2px;
+}
+html.light-mode h1 mark, body.light-mode h1 mark {
+    background: linear-gradient(transparent 62%, rgba(98, 0, 238, 0.18) 62%);
+}
+
+/* Π4 five project icons above the cards */
+.oss-family {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0.8rem 0 0.2rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    background: #111214;
+}
+
+/* Π2 a real screenshot at the top of each project card */
+.portfolio-item .project-shot {
+    position: relative;
+    display: block;
+    margin: -0.6rem -0.8rem 0.6rem;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+    background: #111214;
+    aspect-ratio: 16 / 10;
+}
+.portfolio-item .project-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* Π3 the cards that have a presentation video open it in one shared dialog */
+.portfolio-item .project-shot.has-video { cursor: pointer; }
+.portfolio-item .play-badge {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 32px;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(13, 13, 13, 0.82);
+    color: #ffffff;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.portfolio-item .play-badge .icon { width: 0.7em; height: 0.7em; fill: currentColor; }
+.portfolio-item .project-shot.has-video:hover .play-badge,
+.portfolio-item .project-shot.has-video:focus-visible .play-badge {
+    background: var(--accent-color);
+    color: #0d0d0d;
+    border-color: transparent;
+}
+
+.vid-dialog {
+    width: min(960px, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--card-bg);
+    color: var(--text-color);
+    margin: auto;
+}
+.vid-dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
+.vid-dialog .vid-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0.4rem 0.4rem 1rem;
+}
+.vid-dialog h2 { font-size: 1rem; margin: 0; border: 0; padding: 0; }
+.vid-dialog h2::after { display: none; }
+.vid-close {
+    min-width: 44px;
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--text-color);
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.vid-close:hover { border-color: var(--accent-color); }
+.vid-dialog video { display: block; width: 100%; height: auto; background: #000; aspect-ratio: 16 / 9; }
+
+/* Π7 books: the real covers on a book that turns a little when you point at it (idea from Γλαρόλυκοι and orOS) */
+.book-grid {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.5rem 1rem;
+    align-items: end;
+    justify-items: center;
+}
+.book-grid li,
+#books .book-grid li { margin: 0; padding: 0; border-left: 0; }
+#books .book-link,
+.book-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 0.4rem;
+    border-radius: 6px;
+}
+.book3d {
+    position: relative;
+    display: block;
+    max-width: calc(100% - 12px);
+    margin-bottom: 0.6rem;
+    perspective: 700px;
+}
+.book3d img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 160px;
+    border-radius: 2px 4px 4px 2px;
+    transform: rotateY(-16deg);
+    transform-origin: left center;
+    box-shadow: 6px 6px 0 -1px #e9e4da, 7px 7px 0 -1px #b9b3a8, 10px 14px 18px rgba(0, 0, 0, 0.45);
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+.book3d.wide img { max-height: 110px; }
+/* the band of light that sweeps the cover */
+.book3d::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 2px 4px 4px 2px;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+    background-size: 250% 100%;
+    background-position: 120% 0;
+    transform: rotateY(-16deg);
+    transform-origin: left center;
+    pointer-events: none;
+    transition: background-position 0.8s ease, transform 0.45s ease;
+}
+.book-link:hover .book3d img,
+.book-link:focus-visible .book3d img { transform: rotateY(-30deg); }
+.book-link:hover .book3d::after,
+.book-link:focus-visible .book3d::after { transform: rotateY(-30deg); background-position: -20% 0; }
+.book-link:hover { opacity: 1; text-decoration: none; }
+.book-link .book-title, .book-link .year { display: block; margin: 0; }
+.book-link .book-title { font-weight: 600; color: var(--accent-color); font-size: 0.95rem; }
+.book-link:hover .book-title { text-decoration: underline; }
+.book-link .year { color: var(--secondary-text); font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) {
+    .book-link:hover .book3d img, .book-link:focus-visible .book3d img,
+    .book-link:hover .book3d::after, .book-link:focus-visible .book3d::after { transform: rotateY(-16deg); }
+    .book3d::after { display: none; }
+}
+@media print {
+    .project-shot, .oss-family, .vid-dialog { display: none !important; }
+    .book3d img { transform: none; box-shadow: none; }
+}
+
+/* ======================================== */
 /* === MORE CONTRAST (prefers-contrast) === */
 /* ======================================== */
 /* For visitors who ask their system for more contrast: plain text colours and visible borders. */
