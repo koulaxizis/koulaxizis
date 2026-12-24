@@ -1,0 +1,41 @@
+# FEEDS-1 (Chris 2026-12-24): reads the Greek RSS feeds of Chris's own projects
+# (tools/feed-sources.json) and opens ONE pull request "feeds/updates" with the new
+# «Ενημερώσεις» entries, already checked, the footer bumped and feed.xml rebuilt.
+# No AI model, no tokens. Merging the PR is Chris's yes; closing it declines its items.
+# Twice a day, before the 20:43 Athens updates routine and in the morning, so a PR that
+# fell behind main is rebuilt. See tools/collect-feeds.js and tools/FEEDS.md.
+name: Collect project feeds
+
+on:
+  schedule:
+    - cron: "13 5,17 * * *"   # 07:13 and 19:13 Athens (winter time)
+  workflow_dispatch:
+
+permissions:
+  contents: write        # pushes the feeds/updates branch
+  pull-requests: write   # opens and updates the PR
+  issues: write          # label and assignee of the PR
+
+concurrency:
+  group: collect-feeds
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 'lts/*'
+
+      - name: Collect the feeds
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/collect-feeds.js
