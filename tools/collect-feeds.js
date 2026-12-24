@@ -15,6 +15,8 @@
 //
 // No dependencies; Node 18+. DRY_RUN=1 prints the entries and writes nothing.
 // Env: GITHUB_TOKEN (contents + pull-requests write), GITHUB_REPOSITORY.
+// Feeds are fetched with a browser-like User-Agent: glarolykoi.net answers 403 to
+// GitHub's runners otherwise (first run, 2026-12-24), as sites-uptime.yml found too.
 
 const fs = require('fs');
 const path = require('path');
@@ -142,7 +144,7 @@ async function collect(cfg, seen, declined) {
     for (const src of cfg.sources) {
         let xml;
         try {
-            const res = await fetch(src.url, { headers: { 'User-Agent': 'koulaxizis-collect-feeds' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+            const res = await fetch(src.url, { headers: { 'User-Agent': 'Mozilla/5.0 (koulaxizis-collect-feeds)' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
             if (!res.ok) { report.push(`${src.name}: HTTP ${res.status}, skipped`); continue; }
             xml = await res.text();
         } catch (e) {
