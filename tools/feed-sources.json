@@ -1,0 +1,26 @@
+{
+  "_about": "Greek RSS feeds of Chris's own projects that tools/collect-feeds.js turns into «Ενημερώσεις» entries (FEEDS-1, Chris 2026-12-24). mode: propose = open a PR and wait for Chris's yes; auto = merge it when the checks pass (only after the trial, on Chris's word). since: nothing published before this time is ever offered. template: {title} and {link}; an item's own <kx:summary> (namespace https://koulaxizis.gr/ns/updates) wins over the template. See tools/FEEDS.md.",
+  "mode": "propose",
+  "since": "2026-12-24T20:00:00Z",
+  "maxAgeDays": 14,
+  "maxPerRun": 6,
+  "skip": ["ko-?fi"],
+  "sources": [
+    {
+      "id": "null-jsfx",
+      "name": "NULL JSFX",
+      "url": "https://nulljsfx.tech/whatsnew/el.xml",
+      "tags": ["🎚️"],
+      "link": "https://nulljsfx.tech",
+      "template": "Κυκλοφόρησε το {title}. {link}"
+    },
+    {
+      "id": "glarolykoi",
+      "name": "Γλαρόλυκοι",
+      "url": "https://glarolykoi.net/feed/?post_type=product&product_brand=glarolykoi",
+      "tags": ["📚"],
+      "template": "Νέο στο glarolykoi.net: «{title}». {link}",
+      "skip": ["υπό έκδοση"]
+    }
+  ]
+}
