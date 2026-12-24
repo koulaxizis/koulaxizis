@@ -372,18 +372,41 @@ async function checkSite(host) {
     const links = [...new Set([...html.matchAll(/href="([^"#]+)"/g)].map((m) => {
         try { return new URL(m[1], home).href; } catch { return null; }
     }).filter((u) => u && /^https?:/.test(u)))].slice(0, 80);
+    // A link is broken only on a real answer (404, 410, 5xx after a retry). No answer at all
+    // (timeout, refused connection) or 429 is a host that is slow or limits bots, not a
+    // missing page: it is retried once, slowly, and if it still does not answer it goes to
+    // no_response, so real 404s stay visible (Lexifly 23/12: 10 blog links "status 0" that
+    // answered 200 the next day).
+    const ua = { 'User-Agent': 'Mozilla/5.0 (koulaxizis-digest)' };
+    const probe = async (u, timeout) => {
+        try {
+            const r = await fetch(u, { redirect: 'follow', headers: ua, signal: AbortSignal.timeout(timeout) });
+            return r.status;
+        } catch (e) {
+            return 0;
+        }
+    };
+    const unsure = (st) => st === 0 || st === 429 || st >= 500;
     const broken = [];
-    for (let i = 0; i < links.length; i += 10) {
-        await Promise.all(links.slice(i, i + 10).map(async (u) => {
-            try {
-                const r = await fetch(u, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (koulaxizis-digest)' }, signal: AbortSignal.timeout(15000) });
-                if (r.status === 404 || r.status === 410 || r.status >= 500) broken.push({ url: u, status: r.status });
-            } catch (e) {
-                broken.push({ url: u, status: 0 });
-            }
+    const noResponse = [];
+    const again = [];
+    for (let i = 0; i < links.length; i += 5) {
+        await Promise.all(links.slice(i, i + 5).map(async (u) => {
+            const st = await probe(u, 15000);
+            if (st === 404 || st === 410) broken.push({ url: u, status: st });
+            else if (unsure(st)) again.push({ u, first: st });
         }));
     }
-    return { status: res.status, tls_expiry: tlsExpiry, links_checked: links.length, broken };
+    if (again.length) await sleep(30000);
+    // At most 10 slow retries (about 4 minutes in the worst case, the job has 20); the rest count as no answer.
+    again.slice(10).forEach(({ u, first }) => (first >= 500 && first !== 0 ? broken : noResponse).push({ url: u, status: first }));
+    for (const { u } of again.slice(0, 10)) {
+        const st = await probe(u, 20000);
+        if (st === 404 || st === 410 || st >= 500) broken.push({ url: u, status: st });
+        else if (st === 0 || st === 429) noResponse.push({ url: u, status: st });
+        await sleep(2000);
+    }
+    return { status: res.status, tls_expiry: tlsExpiry, links_checked: links.length, broken, no_response: noResponse };
 }
 
 // Monthly Groq notes for PAGES, days 1-3 Athens, one page per call, spaced for the
