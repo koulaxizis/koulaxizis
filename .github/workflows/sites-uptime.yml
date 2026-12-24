@@ -3,6 +3,9 @@
 # Runs without any AI model. A site that fails twice, a minute apart, opens (or comments on)
 # one issue labelled "sites-uptime", so the owner gets a GitHub notification on the phone.
 # When every site is back, the issue gets a closing comment and is closed. Read-only.
+# When it OPENS the issue (not on later failing days), it also tells orOS through the
+# webhook in the secret OROS_WEBHOOK_URL (orOS automation: notification and Kanban card).
+# No secret: skipped quietly. A failed call never fails the run and never prints the address.
 name: Sites uptime
 
 on:
@@ -67,6 +70,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           FAILS: ${{ steps.checks.outputs.fails }}
+          OROS_WEBHOOK_URL: ${{ secrets.OROS_WEBHOOK_URL }}
         run: |
           num=$(gh issue list --label sites-uptime --state open --json number --jq '.[0].number')
           if [ "$FAILS" != "0" ]; then
@@ -75,6 +79,15 @@ jobs:
               gh issue comment "$num" --body-file report.md
             else
               gh issue create --title "A project site is down" --label sites-uptime --body-file report.md
+              if [ -n "${OROS_WEBHOOK_URL:-}" ]; then
+                text="[Koulaxizis] $(grep '^- ❌ ' report.md | sed 's/^- ❌ //' | paste -sd ';' - | sed 's/;/; /g')"
+                jq -n --arg text "$text" '{text: $text}' > webhook.json
+                if curl -s -o /dev/null --max-time 20 -X POST -H "Content-Type: application/json" --data @webhook.json "$OROS_WEBHOOK_URL"; then
+                  echo "orOS notified"
+                else
+                  echo "orOS webhook call failed (ignored)"
+                fi
+              fi
             fi
             exit 1
           elif [ -n "$num" ]; then
