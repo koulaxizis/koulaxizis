@@ -1,0 +1,83 @@
+# Daily uptime and TLS check for all of Chris's project sites, one place for every project
+# (trip automation study 2026-12-24: one shared check instead of one per project).
+# Runs without any AI model. A site that fails twice, a minute apart, opens (or comments on)
+# one issue labelled "sites-uptime", so the owner gets a GitHub notification on the phone.
+# When every site is back, the issue gets a closing comment and is closed. Read-only.
+name: Sites uptime
+
+on:
+  schedule:
+    - cron: "13 6 * * *"   # daily 06:13 UTC (08:13 Athens)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITES: >-
+        koulaxizis.gr useoros.online nulljsfx.tech noxpress.tech waymarked.site
+        soffitta.site tablogames.online glarolykoi.net frigoplus.gr pmail.gr
+        lexifly.gr thebabyland.gr
+      # Sites in a known transition: reported, but never open the issue.
+      WARN_ONLY: thebabyland.gr
+      MIN_CERT_DAYS: "14"
+    steps:
+      - name: Check every site
+        id: checks
+        run: |
+          set -u
+          report=report.md
+          fails=0
+          echo "## Sites uptime $(date -u +%Y-%m-%d)" > "$report"
+          probe() {
+            # prints a problem, or nothing when the site is fine
+            local host=$1 code end days
+            code=$(curl -s -o /dev/null -L --max-time 25 -A "Mozilla/5.0 (sites-uptime)" -w '%{http_code}' "https://$host/")
+            case "$code" in 2??) ;; *) echo "HTTPS → $code"; return;; esac
+            end=$(echo | timeout 20 openssl s_client -servername "$host" -connect "$host:443" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+            if [ -z "$end" ]; then echo "TLS certificate could not be read"; return; fi
+            days=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+            [ "$days" -ge "$MIN_CERT_DAYS" ] || echo "TLS certificate: only $days days left ($end)"
+          }
+          for host in $SITES; do
+            problem=$(probe "$host")
+            if [ -n "$problem" ]; then
+              sleep 60
+              problem=$(probe "$host")
+            fi
+            if [ -z "$problem" ]; then
+              echo "- ✅ $host" >> "$report"
+            elif echo " $WARN_ONLY " | grep -q " $host "; then
+              echo "- ⚠️ $host: $problem (known transition, no alert)" >> "$report"
+            else
+              echo "- ❌ $host: $problem" >> "$report"
+              fails=$((fails+1))
+            fi
+          done
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          echo "fails=$fails" >> "$GITHUB_OUTPUT"
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FAILS: ${{ steps.checks.outputs.fails }}
+        run: |
+          num=$(gh issue list --label sites-uptime --state open --json number --jq '.[0].number')
+          if [ "$FAILS" != "0" ]; then
+            gh label create sites-uptime --color B60205 --description "Automatic daily uptime check of all project sites" 2>/dev/null || true
+            if [ -n "$num" ]; then
+              gh issue comment "$num" --body-file report.md
+            else
+              gh issue create --title "A project site is down" --label sites-uptime --body-file report.md
+            fi
+            exit 1
+          elif [ -n "$num" ]; then
+            gh issue comment "$num" --body "All sites are back. $(date -u +%Y-%m-%dT%H:%MZ)"
+            gh issue close "$num"
+          fi
