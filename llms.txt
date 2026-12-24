@@ -1,0 +1,29 @@
+# koulaxizis.gr
+
+> Personal site of Christos Koulaxizis (Χρήστος Κουλαξίζης), Athens: sound engineer, writer and founder of the independent publisher Ανεξάρτητες Εκδόσεις Γλαρόλυκοι (glarolykoi.net). He makes five free, open-source (MIT) projects: orOS, NULL JSFX, Noxpress, Waymark and Soffitta. The site is in Greek, static, with no cookies and no tracking.
+
+## Free open-source projects
+
+- [orOS](https://useoros.online): an operating system in the browser; works offline and keeps the data on the device.
+- [NULL JSFX](https://nulljsfx.tech): free audio plugins for mixing, for REAPER (JSFX) and every DAW (VST3/CLAP).
+- [Noxpress](https://noxpress.tech): free WordPress and WooCommerce plugins (beta).
+- [Waymark](https://waymarked.site): free tools for sound engineering, AV and conferences that run locally and offline (in development; first tool Waymark Remote).
+- [Soffitta](https://soffitta.site): small free desktop tools for Windows, Linux and macOS; one file, no installer, no tracking.
+
+## Pages
+
+- [Home](https://koulaxizis.gr/): about, open-source projects with live version and download numbers, books, music, videos, articles, services, merch, links and contact.
+- [Updates](https://koulaxizis.gr/#updates): news from all projects, newest first; also as [RSS](https://koulaxizis.gr/feed.xml) and [JSON](https://koulaxizis.gr/updates.json).
+- [Support](https://koulaxizis.gr/support/): how to support the free projects: project merch on glarolykoi.net, a one-time donation, paid services. Nothing is unlocked by paying; the projects stay free.
+- [Work with me](https://koulaxizis.gr/work-with-me/): paid services (custom apps, plugins, audio effects, WordPress work), contact by e-mail, payment only after agreeing on the work.
+- [Digital card](https://koulaxizis.gr/card/): contact card with QR code and vCard.
+- [Privacy](https://koulaxizis.gr/privacy/): no cookies, no analytics, no third-party requests.
+
+## Books and music
+
+- Books (Greek), all published by [Ανεξάρτητες Εκδόσεις Γλαρόλυκοι](https://glarolykoi.net): Ιστορίες από τη λύπη (2026), Το Κορίτσι (2023), Ποιήματα Θανάτου (2022), Λάκυ το αδεσποτάκι (2021), Ο κυρ-Φώτης (2021).
+- Music: on all streaming platforms (Spotify, YouTube Music, Apple Music, Deezer, Tidal and others), released by the Γλαρόλυκοι label.
+
+## Contact
+
+- E-mail and social links are on the [home page](https://koulaxizis.gr/#contact) and the [digital card](https://koulaxizis.gr/card/).

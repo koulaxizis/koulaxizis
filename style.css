@@ -26,6 +26,7 @@
     --transition-speed: 0.3s;
 }
 
+html.light-mode body,
 body.light-mode {
     --bg-color: #ffffff;
     --text-color: #1a1a1a;
@@ -1135,6 +1136,29 @@ footer a {
     .profile-section li { margin-bottom: 0.3rem; }
     .portfolio-item .project-name { margin-bottom: 0; }
     .btn-admin, .github-btn, .btn-install-pwa, .load-more-btn { min-height: 44px; }
+}
+
+/* ======================================== */
+/* === MORE CONTRAST (prefers-contrast) === */
+/* ======================================== */
+/* For visitors who ask their system for more contrast: plain text colours and visible borders. */
+@media (prefers-contrast: more) {
+    :root {
+        --text-color: #ffffff;
+        --secondary-text: #d6d6d6;
+        --border-color: #8a8a8a;
+        --card-bg: #000000;
+        --bg-color: #000000;
+    }
+    html.light-mode body,
+    body.light-mode {
+        --text-color: #000000;
+        --secondary-text: #333333;
+        --border-color: #6b6b6b;
+        --card-bg: #ffffff;
+    }
+    a { text-decoration-thickness: 2px; }
+    :focus-visible { outline-width: 3px !important; }
 }
 
 /* ======================================== */

@@ -69,13 +69,15 @@
     <meta name="twitter:image" content="https://koulaxizis.gr/og-image.webp">
 
     <!-- Performance Optimization -->
-    <link rel="preload" href="style.css?v=3.89" as="style">
-    <link rel="preload" href="script.js?v=3.83" as="script">
+    <link rel="preload" href="style.css?v=3.91" as="style">
+    <link rel="preload" href="script.js?v=3.91" as="script">
     <link rel="preload" href="avatar.webp" as="image">
 
     <!-- Fonts, self-hosted (Ubuntu Mono). Icons are an SVG sprite, assets/icons.svg (Font Awesome Free 6.5.1 icons, CC BY 4.0) -->
+    <!-- Sets the saved theme before first paint (no dark flash for light-theme visitors) -->
+    <script src="/card/theme-init.js"></script>
     <link rel="stylesheet" href="assets/fonts/ubuntu-mono/ubuntu-mono.css?v=3.80">
-    <link rel="stylesheet" href="style.css?v=3.89">
+    <link rel="stylesheet" href="style.css?v=3.91">
 
     <!-- Critical CSS for above-the-fold -->
     <style>
@@ -83,7 +85,7 @@
         .skip-link:not(:focus):not(:active) { clip: rect(0 0 0 0); position: absolute; }
         @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
     </style>
-    <noscript><link rel="stylesheet" href="style.css?v=3.89"></noscript>
+    <noscript><link rel="stylesheet" href="style.css?v=3.91"></noscript>
 
     <!-- Schema.org Structured Data with AI-Optimization -->
     <script type="application/ld+json">
@@ -899,7 +901,7 @@
                     <span>Σχεδιασμός: <a href="#" id="designerReload" style="cursor: pointer;" aria-label="Χρήστος Κουλαξίζης: hard refresh της σελίδας" itemprop="author">Χρήστος Κουλαξίζης</a></span>
                     <span style="color: var(--border-color); margin: 0 0.5rem;">•</span>
                     <span style="font-size: 0.8rem; color: var(--secondary-text); white-space: nowrap;">
-                        <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#code-branch"></use></svg> V3.90 | 24/12/2026
+                        <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><use href="/assets/icons.svg?v=3.80#code-branch"></use></svg> V3.91 | 24/12/2026
                     </span>
                 </p>
             </div>
@@ -1015,7 +1017,7 @@
     </footer>
 
     <!-- External JavaScript -->
-    <script src="script.js?v=3.83"></script>
+    <script src="script.js?v=3.91"></script>
 
 </body>
 </html>

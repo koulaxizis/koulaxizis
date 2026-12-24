@@ -18,10 +18,12 @@ const body = document.body;
 function setTheme(theme, save) {
     if (theme === 'light') {
         body.classList.add('light-mode');
+        document.documentElement.classList.add('light-mode');
         if (themeToggle) themeToggle.textContent = '🌙';
         if (save) localStorage.setItem('theme', 'light');
     } else {
         body.classList.remove('light-mode');
+        document.documentElement.classList.remove('light-mode');
         if (themeToggle) themeToggle.textContent = '☀️';
         if (save) localStorage.setItem('theme', 'dark');
     }
