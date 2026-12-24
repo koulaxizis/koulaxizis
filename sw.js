@@ -4,13 +4,14 @@ const urlsToCache = [
   '/',
   '/index.html',
   // Same URLs (with ?v=) as the pages request them, so offline matches work.
-  '/style.css?v=3.89',
-  '/script.js?v=3.83',
+  '/style.css?v=3.90',
+  '/script.js?v=3.90',
   '/assets/fonts/ubuntu-mono/ubuntu-mono.css?v=3.80',
   '/assets/icons.svg?v=3.80',
   '/icon-192.webp',
   '/icon-512.webp',
   '/manifest.json',
+  '/card/theme-init.js',
   '/avatar.webp',
   '/robots.txt',
   '/sitemap.xml'
