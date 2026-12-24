@@ -10,6 +10,8 @@
 		document.documentElement.lang = lang;
 		document.title = ('el' === lang) ? "\u03a3\u03c4\u03ae\u03c1\u03b9\u03be\u03b5 \u03c4\u03b1 \u03b4\u03c9\u03c1\u03b5\u03ac\u03bd projects" : "Support the free projects";
 		toggle.textContent = ('el' === lang) ? 'EN' : 'ΕΛ';
+		// The spoken name starts with the visible text (WCAG 2.5.3, axe label-content-name-mismatch).
+		toggle.setAttribute('aria-label', toggle.textContent + ': Εναλλαγή γλώσσας / Switch language');
 		var nodes = document.querySelectorAll('[data-en][data-el]');
 		for (var i = 0; i < nodes.length; i++) {
 			nodes[i].textContent = nodes[i].getAttribute('data-' + lang);
