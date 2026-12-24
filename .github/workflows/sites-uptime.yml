@@ -82,7 +82,7 @@ jobs:
               if [ -n "${OROS_WEBHOOK_URL:-}" ]; then
                 text="[Koulaxizis] $(grep '^- ❌ ' report.md | sed 's/^- ❌ //' | paste -sd ';' - | sed 's/;/; /g')"
                 jq -n --arg text "$text" '{text: $text}' > webhook.json
-                if curl -s -o /dev/null --max-time 20 -X POST -H "Content-Type: application/json" --data @webhook.json "$OROS_WEBHOOK_URL"; then
+                if curl -sf -o /dev/null --max-time 20 -X POST -H "Content-Type: application/json" --data @webhook.json "$OROS_WEBHOOK_URL"; then
                   echo "orOS notified"
                 else
                   echo "orOS webhook call failed (ignored)"
