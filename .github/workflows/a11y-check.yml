@@ -1,0 +1,50 @@
+# Accessibility check for koulaxizis.gr with axe-core (WCAG 2.1 A/AA) in headless Chromium.
+# Runs tools/a11y-check.js against the repo served on 127.0.0.1: no request leaves the runner
+# except the npm and browser downloads, and axe-core is never shipped to visitors.
+# Trial (Chris 2026-12-24): report only, it does not fail the PR yet.
+name: Accessibility check
+
+on:
+  pull_request:
+    paths:
+      - "**.html"
+      - "**.css"
+      - "**.js"
+      - ".github/workflows/a11y-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Install axe-core and Playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/a11y" && cd "$RUNNER_TEMP/a11y"
+          npm init -y > /dev/null
+          npm install --no-save --no-audit --no-fund axe-core@4.14.1 playwright@1.66.1
+          npx playwright install --with-deps chromium
+
+      - name: Run axe-core
+        env:
+          NODE_PATH: ${{ runner.temp }}/a11y/node_modules
+        run: |
+          set +e
+          node tools/a11y-check.js --json a11y-report.json | tee a11y.txt
+          code=${PIPESTATUS[0]}
+          {
+            echo "## Accessibility check (axe-core, WCAG 2.1 AA)"
+            echo '```'
+            tail -n 60 a11y.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ "$code" = "2" ] && exit 1   # the script itself broke
+          exit 0                         # trial: findings are reported, not blocking
