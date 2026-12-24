@@ -80,7 +80,9 @@ jobs:
             else
               gh issue create --title "A project site is down" --label sites-uptime --body-file report.md
               if [ -n "${OROS_WEBHOOK_URL:-}" ]; then
-                text="[Koulaxizis] $(grep '^- ❌ ' report.md | sed 's/^- ❌ //' | paste -sd ';' - | sed 's/;/; /g')"
+                # orOS webhook contract: JSON up to 4 KB, "text" starts with "[Project] " in Greek.
+                text="[Koulaxizis] Πρόβλημα σε site, άνοιξε issue στο GitHub: $(grep '^- ❌ ' report.md | sed 's/^- ❌ //' | paste -sd ';' - | sed 's/;/; /g')"
+                text=$(printf '%s' "$text" | head -c 3000 | iconv -c -f UTF-8 -t UTF-8)
                 jq -n --arg text "$text" '{text: $text}' > webhook.json
                 if curl -sf -o /dev/null --max-time 20 -X POST -H "Content-Type: application/json" --data @webhook.json "$OROS_WEBHOOK_URL"; then
                   echo "orOS notified"
