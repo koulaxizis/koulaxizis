@@ -18,7 +18,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -65,9 +65,16 @@ jobs:
           files=$(ls index.html card/index.html support/index.html work-with-me/index.html privacy/index.html 2>/dev/null)
           grep -ohE 'href="https?://[^"]+"' $files | sed -E 's/^href="|"$//g' | sort -u | while read -r link; do
             code=$(curl -s -o /dev/null -L --max-time 20 -A "Mozilla/5.0 (site-check)" -w '%{http_code}' "$link")
+            # No answer (000), 429 or 5xx: one slow retry before judging, so a slow host is
+            # not reported as a missing page; still no answer = a warning, not a failure.
+            case "$code" in 000|429|5??)
+              sleep 20
+              code=$(curl -s -o /dev/null -L --max-time 30 -A "Mozilla/5.0 (site-check)" -w '%{http_code}' "$link") ;;
+            esac
             case "$code" in
               2??|3??) echo "OK $code $link" ;;
-              404|410|000|5??) echo "BAD $code $link" ;;
+              000|429) echo "WARN $code $link (no answer after a retry; checked again next week)" ;;
+              404|410|5??) echo "BAD $code $link" ;;
               *) echo "WARN $code $link (the site may block bots)" ;;
             esac
           done > links.txt
