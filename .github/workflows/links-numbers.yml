@@ -1,0 +1,45 @@
+# Weekly «Σύνδεσμοι» numbers (2027 plan Σ2, approved by Chris 2026-12-24). Runs without any
+# AI model: tools/links-numbers.js reads the OpenStreetMap and Steam numbers from their public
+# pages and, when one changed, opens a PR with the new numbers (footer and CACHE_NAME bumped)
+# and merges it (project rule 9b). A page it cannot read changes nothing; the weekly stats
+# routine (Mondays 09:43 Athens) still checks everything, Metabook and Vinted included.
+name: Links numbers
+
+on:
+  schedule:
+    - cron: "43 5 * * 1"   # Mondays 05:43 UTC (07:43 Athens), before the stats routine
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only read and print the numbers: no PR"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write        # pushes the links/numbers branch
+  pull-requests: write   # opens and merges the PR
+
+concurrency:
+  group: links-numbers
+  cancel-in-progress: false
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 'lts/*'
+
+      - name: Read the numbers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: node tools/links-numbers.js | tee -a "$GITHUB_STEP_SUMMARY"

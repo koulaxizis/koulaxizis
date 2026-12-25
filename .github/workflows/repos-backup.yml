@@ -1,0 +1,89 @@
+# Weekly backup of the project repositories to Dropbox (2027 plan Σ7, approved by Chris 2026-12-24).
+# Runs without any AI model. Each repository becomes one git bundle (every branch and tag),
+# checked with "git bundle verify", and goes to the shared backup app's folder
+# koulaxizis-gr-repos/slot-1..4 (the last 4 weeks; the oldest slot is replaced) with a
+# MANIFEST.txt of sizes and SHA-256 sums. The Claude backup routine keeps the project files,
+# memory and prompts, which an Action cannot read.
+# Needs the repository secrets DROPBOX_APP_KEY, DROPBOX_APP_SECRET and DROPBOX_REFRESH_TOKEN
+# (set by Chris). Without them the run says so and stops green: nothing is built or sent.
+name: Repos backup
+
+on:
+  schedule:
+    - cron: "47 1 * * 0"   # Sundays 01:47 UTC (03:47 Athens), before the Claude backup routine
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and verify the bundles, but do not upload"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repos-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      REPOS: koulaxizis null-jsfx oros noxpress waymark soffitta
+      DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+      DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+      DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Secrets present?
+        id: gate
+        run: |
+          if [ "$DRY_RUN" != "true" ] && { [ -z "$DROPBOX_APP_KEY" ] || [ -z "$DROPBOX_APP_SECRET" ] || [ -z "$DROPBOX_REFRESH_TOKEN" ]; }; then
+            echo "Dropbox secrets are not set: nothing built or sent." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Build and verify the bundles
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/backup" && mkdir -p "$out"
+          work="$RUNNER_TEMP/clones" && mkdir -p "$work"
+          {
+            echo "Repos backup $(date -u +%Y-%m-%dT%H:%MZ), run ${GITHUB_RUN_ID}"
+            echo "Restore: git clone <name>.bundle <folder>"
+            echo
+          } > "$out/MANIFEST.txt"
+          failed=0
+          for r in $REPOS; do
+            if git clone --quiet --mirror "https://github.com/${GITHUB_REPOSITORY_OWNER}/$r.git" "$work/$r.git" \
+              && git -C "$work/$r.git" bundle create "$out/$r.bundle" --all \
+              && git -C "$work/$r.git" bundle verify "$out/$r.bundle" > /dev/null; then
+              sum=$(sha256sum "$out/$r.bundle" | cut -d' ' -f1)
+              size=$(stat -c %s "$out/$r.bundle")
+              echo "$r.bundle $size $sum" >> "$out/MANIFEST.txt"
+              echo "- ✅ $r: $((size / 1048576)) MB" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "$r FAILED" >> "$out/MANIFEST.txt"
+              echo "- ❌ $r: clone or bundle failed" >> "$GITHUB_STEP_SUMMARY"
+              failed=$((failed + 1))
+            fi
+            rm -rf "$work/$r.git"
+          done
+          [ "$failed" = "0" ]
+
+      - name: Upload to Dropbox
+        if: steps.gate.outputs.go == 'true' && inputs.dry_run != true
+        run: |
+          python3 -I tools/dbx-backup.py check
+          python3 -I tools/dbx-backup.py upload "$RUNNER_TEMP/backup" koulaxizis-gr-repos auto | tee upload.txt
+          tail -n 1 upload.txt >> "$GITHUB_STEP_SUMMARY"

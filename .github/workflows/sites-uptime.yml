@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "13 6 * * *"   # daily 06:13 UTC (08:13 Athens)
   workflow_dispatch:
+    inputs:
+      webhook_test:
+        description: "Only send ONE test message to orOS (no site checks, no issue)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,12 +30,30 @@ jobs:
       SITES: >-
         koulaxizis.gr useoros.online nulljsfx.tech noxpress.tech waymarked.site
         soffitta.site tablogames.online glarolykoi.net frigoplus.gr pmail.gr
-        lexifly.gr thebabyland.gr
+        www.pmail.gr lexifly.gr thebabyland.gr
       # Sites in a known transition: reported, but never open the issue.
       WARN_ONLY: thebabyland.gr
       MIN_CERT_DAYS: "14"
     steps:
+      - name: One test message to orOS
+        if: ${{ inputs.webhook_test }}
+        env:
+          OROS_WEBHOOK_URL: ${{ secrets.OROS_WEBHOOK_URL }}
+        run: |
+          if [ -z "${OROS_WEBHOOK_URL:-}" ]; then
+            echo "Secret OROS_WEBHOOK_URL is not set: nothing sent."
+            exit 0
+          fi
+          jq -n --arg text "[Koulaxizis] Δοκιμή: ο ημερήσιος έλεγχος των sites μπορεί να σε ειδοποιεί. Όλα καλά, καμία ενέργεια." '{text: $text}' > webhook.json
+          if curl -sf -o /dev/null --max-time 20 -X POST -H "Content-Type: application/json" --data @webhook.json "$OROS_WEBHOOK_URL"; then
+            echo "Secret is set; orOS accepted the test message."
+          else
+            echo "Secret is set, but the call failed."
+            exit 1
+          fi
+
       - name: Check every site
+        if: ${{ !inputs.webhook_test }}
         id: checks
         run: |
           set -u
@@ -66,6 +89,7 @@ jobs:
           echo "fails=$fails" >> "$GITHUB_OUTPUT"
 
       - name: Open, update or close the issue
+        if: ${{ !inputs.webhook_test }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

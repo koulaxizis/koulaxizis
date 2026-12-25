@@ -49,4 +49,8 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           # Groq (not xAI's Grok) in parallel during the trial, to compare the notes.
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          # Σ1 wake on change: the updates routine's API trigger. Both set by Chris; without
+          # them nothing is sent (tools/github-digest.js, wakeUpdates).
+          UPDATES_ROUTINE_TOKEN: ${{ secrets.UPDATES_ROUTINE_TOKEN }}
+          UPDATES_ROUTINE_ID: ${{ vars.UPDATES_ROUTINE_ID }}
         run: node tools/github-digest.js
