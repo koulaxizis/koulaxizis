@@ -31,7 +31,7 @@ change, and nothing is published without Chris's yes.
 ## Corrections during the trial
 
 When Chris changes or declines an item, the daily updates routine notes it in
-`routines/updates-feed/feeds-corrections.md` (project files): source, the text as offered,
+`Claude/Κοινό/shared/feeds/feeds-corrections.md` on the orOS disk, which every project reads: source, the text as offered,
 the text as published or why it was declined. The project's own thread reads it and
 writes its next feed items accordingly; a rule that keeps coming back goes into the
 writing rules below.
