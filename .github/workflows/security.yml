@@ -72,3 +72,23 @@ jobs:
           else
             ./gitleaks dir --redact --no-banner --max-target-megabytes 5 .
           fi
+
+  # Mechanical repo and site rules (2027 plan Σ4 + Σ6): pinned actions, timeouts, permissions,
+  # no npm cache, CSP 'self' only, no third-party requests, no Ko-fi. Blocking: the rules hold
+  # today, so a pull request that breaks one fails here.
+  repo-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 'lts/*'
+
+      - name: Check the rules
+        run: node tools/check-repo-rules.js
