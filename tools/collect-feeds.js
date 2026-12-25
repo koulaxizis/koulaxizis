@@ -162,6 +162,9 @@ async function collect(cfg, seen, declined) {
             if (seen[key] || declined.has(key)) continue;
             const text = `${item.title} ${item.summary}`;
             if (skip.some((re) => re.test(text))) { report.push(`${src.name}: «${item.title}» matches a skip rule`); continue; }
+            // Chris 2026-12-25: every entry uses the room up to 280 characters, never a bare
+            // title. Without a <kx:summary> the item waits (not marked seen) until the feed has one.
+            if (cfg.requireSummary && !item.summary) { report.push(`${src.name}: «${item.title}» waits: no kx:summary`); continue; }
             const t = athens(when);
             const entry = { date: t.iso, displayDate: t.display, content: compose(src, item), tags: src.tags.slice() };
             const { errors } = checkEntry(entry);

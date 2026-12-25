@@ -1,7 +1,8 @@
 {
-  "_about": "Greek RSS feeds of Chris's own projects that tools/collect-feeds.js turns into «Ενημερώσεις» entries (FEEDS-1, Chris 2026-12-24). mode: propose = open a PR and wait for Chris's yes; auto = merge it when the checks pass; propose turns into auto by itself at trialEnds (Chris 2026-12-25: 60-day trial with his approval, then on their own). A source's own since (the day it was added) keeps its older items out. since: nothing published before this time is ever offered. template: {title} and {link}; an item's own <kx:summary> (namespace https://koulaxizis.gr/ns/updates) wins over the template. See tools/FEEDS.md.",
+  "_about": "Greek RSS feeds of Chris's own projects that tools/collect-feeds.js turns into «Ενημερώσεις» entries (FEEDS-1, Chris 2026-12-24). mode: propose = open a PR and wait for Chris's yes; auto = merge it when the checks pass; propose turns into auto by itself at trialEnds (Chris 2026-12-25: 60-day trial with his approval, then on their own). A source's own since (the day it was added) keeps its older items out. since: nothing published before this time is ever offered. template: {title} and {link}; requireSummary: every item needs its own <kx:summary> (namespace https://koulaxizis.gr/ns/updates), Greek, up to 280 characters with its one link (Chris 2026-12-25); an item without one waits and is reported, the template is used only when requireSummary is false. See tools/FEEDS.md.",
   "mode": "propose",
   "trialEnds": "2027-02-23T00:00:00+02:00",
+  "requireSummary": true,
   "since": "2026-12-24T20:00:00Z",
   "maxAgeDays": 14,
   "maxPerRun": 6,
@@ -40,6 +41,28 @@
       "since": "2026-12-25T15:30:00Z",
       "link": "https://pmail.gr",
       "template": "Νέο στο Pmail: {title}. {link}"
+    },
+    {
+      "id": "soffitta",
+      "name": "Soffitta",
+      "url": "https://soffitta.site/whatsnew/el.xml",
+      "tags": [
+        "🧰"
+      ],
+      "since": "2026-12-25T17:45:00Z",
+      "link": "https://soffitta.site",
+      "template": "{title}. {link}"
+    },
+    {
+      "id": "waymark",
+      "name": "Waymark",
+      "url": "https://waymarked.site/whatsnew/el.xml",
+      "tags": [
+        "🧭"
+      ],
+      "since": "2026-12-25T17:45:00Z",
+      "link": "https://waymarked.site",
+      "template": "{title}. {link}"
     }
   ]
 }
