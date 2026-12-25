@@ -61,6 +61,14 @@ writing rules below.
   `feed-sources.json` set them.
 - The Greek text is approved first; each project writes its English texts on its own site.
 
+## Projects that are not feed sources
+
+Never add these unless Chris says otherwise (the daily updates routine covers them):
+- Frigoplus and TheBabyLand: no RSS at all, standing rule (Chris 2026-12-25), until the client asks.
+- Tablo: out until Chris says its first games are published; its feed stays hidden until then.
+- Γλαρόλυκοι: Cloudflare refuses GitHub's runners on the shop feed (#117).
+The same list is kept as `notAdded` in `tools/feed-sources.json`.
+
 ## Adding a project
 
 Add a source to `tools/feed-sources.json` in a PR: `id` (never changes), `name`, `url`,
