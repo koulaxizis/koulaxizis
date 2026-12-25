@@ -23,8 +23,18 @@ change, and nothing is published without Chris's yes.
      its items on its one card and merges it on «Έγκριση όλων»;
    - closing it without merging declines its items for good;
    - a correction is an edit of `updates.json` on the PR branch before the merge.
-6. After the trial, on Chris's word only, `"mode": "auto"` merges the PR as soon as the
-   checks inside the workflow pass.
+6. The trial runs 60 days, until `trialEnds` (2027-02-23, Chris 2026-12-25): every item
+   waits for Chris's yes, and his corrections are written down (see «Corrections») so the
+   projects learn from them. From `trialEnds` the workflow merges the PR by itself as soon
+   as its own checks pass. `"mode": "auto"` does the same earlier, only on Chris's word.
+
+## Corrections during the trial
+
+When Chris changes or declines an item, the daily updates routine notes it in
+`routines/updates-feed/feeds-corrections.md` (project files): source, the text as offered,
+the text as published or why it was declined. The project's own thread reads it and
+writes its next feed items accordingly; a rule that keeps coming back goes into the
+writing rules below.
 
 ## What a project feed must offer
 
@@ -52,6 +62,7 @@ change, and nothing is published without Chris's yes.
 ## Adding a project
 
 Add a source to `tools/feed-sources.json` in a PR: `id` (never changes), `name`, `url`,
+`since` (the time it is added, so its older items are never offered),
 `tags`, optional `link` (the link used in the entry instead of the item's own),
 `template` (`{title}`, `{link}`) and `skip` (patterns, case-insensitive). Test with
 `DRY_RUN=1 node tools/collect-feeds.js`, which prints the entries and writes nothing.
