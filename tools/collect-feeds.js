@@ -157,10 +157,14 @@ async function collect(cfg, seen, declined) {
             const key = `${src.id}:${item.guid}`;
             const when = new Date(item.pubDate);
             if (!item.title || !item.guid || isNaN(when)) continue;
-            if (when < since || when < oldest || when > new Date(Date.now() + 36e5)) continue;
+            const srcSince = src.since ? new Date(src.since) : since;
+            if (when < since || when < srcSince || when < oldest || when > new Date(Date.now() + 36e5)) continue;
             if (seen[key] || declined.has(key)) continue;
             const text = `${item.title} ${item.summary}`;
             if (skip.some((re) => re.test(text))) { report.push(`${src.name}: «${item.title}» matches a skip rule`); continue; }
+            // Chris 2026-12-25: every entry uses the room up to 280 characters, never a bare
+            // title. Without a <kx:summary> the item waits (not marked seen) until the feed has one.
+            if (cfg.requireSummary && !item.summary) { report.push(`${src.name}: «${item.title}» waits: no kx:summary`); continue; }
             const t = athens(when);
             const entry = { date: t.iso, displayDate: t.display, content: compose(src, item), tags: src.tags.slice() };
             const { errors } = checkEntry(entry);
@@ -215,8 +219,18 @@ function prBody(picked, version, mode, report) {
     ].join('\n');
 }
 
+// The trial (Chris 2026-12-25): every item waits for Chris's yes until trialEnds; from
+// then on the PR merges by itself (Chris: «μετά βγαίνουν μόνα τους»).
+function effectiveMode(cfg, now = new Date()) {
+    if (cfg.mode === 'auto') return 'auto';
+    if (cfg.trialEnds && now >= new Date(cfg.trialEnds)) return 'auto';
+    return 'propose';
+}
+
 async function main() {
     const cfg = readJson('tools/feed-sources.json');
+    cfg.mode = effectiveMode(cfg);
+    console.log(`Mode: ${cfg.mode}${cfg.trialEnds ? ` (trial ends ${cfg.trialEnds})` : ''}`);
     const seenFile = readJson('tools/feeds-seen.json');
     const declined = DRY && !TOKEN ? new Set() : await declinedGuids();
     const { entries, report } = await collect(cfg, seenFile.seen, declined);
