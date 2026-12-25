@@ -28,6 +28,12 @@
 // - new entries of public changelogs (CHANGELOGS below);
 // - once a month (days 1-3, Athens), a short Groq note per public web page (PAGES);
 // - once a day, a public blog feed and a public site check (FEEDS, SITES).
+// Wake on change (2027 plan Σ1, approved by Chris 2026-12-24): once a day, in the first run
+// from 19:00 Athens on, when the updates fingerprint (public repo pushes, releases, new issues,
+// external feeds and changelogs) differs from the one last sent, the run fires the updates
+// routine through its API trigger with the list of what changed. Needs the secret
+// UPDATES_ROUTINE_TOKEN and the variable UPDATES_ROUTINE_ID (trig_…), both set by Chris;
+// without them nothing is sent. The routine's own schedule keeps running in parallel.
 // No dependencies; needs Node 18+ (global fetch). Run: node tools/github-digest.js
 // (DRY_RUN=1 prints the digest and writes nothing).
 
@@ -99,6 +105,58 @@ const AI_MAX_CALLS = 12; // per run, far under the free 10,000 neurons a day
 // trial, so the two notes can be compared (Chris 2026-12-21). Free tier, no card.
 const GROQ_KEY = process.env.GROQ_API_KEY || '';
 const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
+const WAKE_TOKEN = process.env.UPDATES_ROUTINE_TOKEN || '';
+const WAKE_ID = process.env.UPDATES_ROUTINE_ID || '';
+const WAKE_FROM_HOUR = 19; // Athens
+
+function athensDay(d) {
+    const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
+        .formatToParts(d).reduce((o, p) => ({ ...o, [p.type]: p.value }), {});
+    return { day: `${parts.year}-${parts.month}-${parts.day}`, hour: Number(parts.hour) };
+}
+
+// What the updates routine reads, as short lines: one per thing that can change.
+function updatesMarks(repos, sources, items, ext) {
+    const marks = [];
+    for (const [name, r] of Object.entries(repos)) marks.push(`push ${name} ${r.pushed_at}`);
+    for (const [name, src] of Object.entries(sources)) for (const rel of src.releases) marks.push(`release ${name} ${rel.tag}`);
+    for (const x of items) if (!x.private && x.kind === 'issue') marks.push(`issue ${x.repo}#${x.number}`);
+    for (const f of ext.feeds || []) marks.push(`feed ${f.key} ${f.hash}`);
+    for (const [key, c] of Object.entries(ext.changelogs || {})) marks.push(`changelog ${key} ${(c.seen || []).length} ${(c.seen || []).slice(-1)[0] || ''}`);
+    return marks.sort();
+}
+
+// Σ1: fire the updates routine once a day when something changed since the last fire.
+// Returns the new wake state (unchanged when nothing was sent).
+async function wakeUpdates(prevWake, marks, now, errors) {
+    const wake = { ...(prevWake || {}) };
+    if (!WAKE_TOKEN || !WAKE_ID) return wake;
+    const { day, hour } = athensDay(now);
+    if (hour < WAKE_FROM_HOUR || wake.day === day) return wake;
+    const fp = hash(marks.join('\n'));
+    if (wake.fp === fp) return wake;
+    const short = (m) => hash(m).slice(0, 10);
+    const before = new Set(wake.seen || []);
+    const changed = marks.filter((m) => !before.has(short(m)));
+    const text = [
+        'GitHub digest (Σ1): changes since the last wake. Read the digest issue for details.',
+        ...changed.slice(0, 200).map((m) => `- ${m}`),
+    ].join('\n').slice(0, 60000);
+    try {
+        const res = await fetch(`https://api.anthropic.com/v1/claude_code/routines/${encodeURIComponent(WAKE_ID)}/fire`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${WAKE_TOKEN}`, 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        console.log(`updates routine woken: ${changed.length} change(s)`);
+        return { day, fp, seen: marks.map(short), at: now.toISOString(), changes: changed.length };
+    } catch (e) {
+        errors.push(`wake updates routine: ${e.message}`); // never the token or the address
+        return wake;
+    }
+}
 
 function firstLine(out) {
     return quiet(String(out || '').split('\n').find((l) => l.trim()) || '').slice(0, 200);
@@ -620,15 +678,19 @@ async function main() {
         })
         .sort((a, b) => (a.at < b.at ? 1 : -1));
 
+    const publicRepos = Object.fromEntries(Object.entries(repoInfo).filter(([, v]) => !v.private));
+    const wake = process.env.DRY_RUN ? (prev.wake || {}) : await wakeUpdates(prev.wake, updatesMarks(publicRepos, sources, items, ext), now, errors);
+
     const state = {
         checked_utc: now.toISOString(),
         covers_private: Boolean(OWN_TOKEN),
         items,
         sources,
-        repos: Object.fromEntries(Object.entries(repoInfo).filter(([, v]) => !v.private)),
+        repos: publicRepos,
         private_repos: Object.keys(repoInfo).filter((k) => repoInfo[k].private),
         ai_trial: { cloudflare: Boolean(CF_TOKEN && CF_ACCOUNT) && CF_MODEL, groq: Boolean(GROQ_KEY) && GROQ_MODEL },
         ai_notes: aiNotes,
+        wake,
         errors,
     };
 
