@@ -146,7 +146,7 @@ async function wakeUpdates(prevWake, marks, now, errors) {
     try {
         const res = await fetch(`https://api.anthropic.com/v1/claude_code/routines/${encodeURIComponent(WAKE_ID)}/fire`, {
             method: 'POST',
-            headers: { Authorization: `Bearer ${WAKE_TOKEN}`, 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json' },
+            headers: { Authorization: `Bearer ${WAKE_TOKEN}`, 'anthropic-version': '2023-06-01', 'anthropic-beta': 'experimental-cc-routine-2026-04-01', 'Content-Type': 'application/json' },
             body: JSON.stringify({ text }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
