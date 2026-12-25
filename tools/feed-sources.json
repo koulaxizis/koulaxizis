@@ -21,17 +21,6 @@
       "template": "Κυκλοφόρησε το {title}. {link}"
     },
     {
-      "id": "tablo",
-      "name": "Tablo",
-      "url": "https://tablogames.online/el/feed.xml",
-      "tags": [
-        "🎲"
-      ],
-      "since": "2026-12-25T15:30:00Z",
-      "link": "https://tablogames.online",
-      "template": "Νέο στο Tablo: {title}. {link}"
-    },
-    {
       "id": "pmail",
       "name": "Pmail",
       "url": "https://pmail.gr/el/feed.xml",
@@ -64,5 +53,11 @@
       "link": "https://waymarked.site",
       "template": "{title}. {link}"
     }
-  ]
+  ],
+  "notAdded": {
+    "frigoplus": "Chris 2026-12-25: no RSS feed, standing rule, until the client asks",
+    "thebabyland": "Chris 2026-12-25: no RSS feed, standing rule, until the client asks",
+    "tablo": "Chris 2026-12-25: out until Chris says the first games are published (its RSS stays hidden); the 20:43 routine covers it",
+    "glarolykoi": "Cloudflare refuses GitHub runners (PR #117); the 20:43 routine covers it"
+  }
 }
