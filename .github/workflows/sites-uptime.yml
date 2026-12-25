@@ -30,7 +30,7 @@ jobs:
       SITES: >-
         koulaxizis.gr useoros.online nulljsfx.tech noxpress.tech waymarked.site
         soffitta.site tablogames.online glarolykoi.net frigoplus.gr pmail.gr
-        lexifly.gr thebabyland.gr
+        www.pmail.gr lexifly.gr thebabyland.gr
       # Sites in a known transition: reported, but never open the issue.
       WARN_ONLY: thebabyland.gr
       MIN_CERT_DAYS: "14"
