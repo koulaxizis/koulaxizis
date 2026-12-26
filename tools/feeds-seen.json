@@ -1,3 +1,14 @@
 {
-  "seen": {}
+  "seen": {
+    "waymark:https://github.com/koulaxizis/waymark/releases/tag/v0.3.0-beta.4": {
+      "source": "Waymark",
+      "date": "2026-12-26T10:35:53",
+      "added": "2026-12-26T11:39:29.196Z"
+    },
+    "pmail:pmail.gr/el/2026-12-25-rss-feed": {
+      "source": "Pmail",
+      "date": "2026-12-25T20:00:00",
+      "added": "2026-12-26T11:39:29.196Z"
+    }
+  }
 }
