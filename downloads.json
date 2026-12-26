@@ -5,20 +5,20 @@
     "nulljsfx": {
       "name": "NULL JSFX",
       "repo": "koulaxizis/null-jsfx",
-      "downloads": 19260,
+      "downloads": 19491,
       "releases": 28
     },
     "noxpress": {
       "name": "Noxpress",
       "repo": "koulaxizis/noxpress",
-      "downloads": 3303,
-      "releases": 1082
+      "downloads": 3324,
+      "releases": 1089
     },
     "soffitta": {
       "name": "Soffitta",
       "repo": "koulaxizis/soffitta",
-      "downloads": 4405,
-      "releases": 104
+      "downloads": 4896,
+      "releases": 105
     }
   },
   "repos": {
@@ -35,29 +35,29 @@
       "stars": 1,
       "forks": 0,
       "watchers": 0,
-      "version": "10.99.00",
-      "date": "2026-12-25"
+      "version": "11.07.00",
+      "date": "2026-12-26"
     },
     "noxpress": {
       "repo": "koulaxizis/noxpress",
       "stars": 0,
       "forks": 0,
       "watchers": 0,
-      "date": "2026-12-25"
+      "date": "2026-12-26"
     },
     "waymark": {
       "repo": "koulaxizis/waymark",
       "stars": 0,
       "forks": 0,
       "watchers": 0,
-      "date": "2026-12-25"
+      "date": "2026-12-26"
     },
     "soffitta": {
       "repo": "koulaxizis/soffitta",
       "stars": 0,
       "forks": 0,
       "watchers": 0,
-      "date": "2026-12-25"
+      "date": "2026-12-26"
     },
     "reaper": {
       "repo": "koulaxizis/reaper",
@@ -73,8 +73,8 @@
     }
   },
   "android": {
-    "manager": 691,
-    "all": 3430,
-    "via": 487
+    "manager": 693,
+    "all": 3458,
+    "via": 489
   }
 }
