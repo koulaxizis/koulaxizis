@@ -19,6 +19,7 @@
 // "date"): NULL JSFX = newest normal release, Noxpress and Soffitta = date of
 // the newest release (no plugin or tool name), orOS = APP_VERSION in shell.js and the date of the
 // newest commit on main, Waymark = date of the newest commit on main.
+// Counts run once per Athens day; the versions are checked on every run.
 
 const fs = require('fs');
 const path = require('path');
@@ -196,6 +197,79 @@ const FROM_MAIN = {
     waymark: ['koulaxizis/waymark', null, null]
 };
 
+// Version and date shown on a card for a project counted by releases.
+function versionOf(key, release) {
+    const out = { date: athensDate(new Date(release.published_at)) };
+    if (key === 'nulljsfx') out.version = release.tag_name;
+    return out;
+}
+
+async function latestFromMainAll() {
+    const latest = {};
+    for (const [key, [repo, file, pattern]] of Object.entries(FROM_MAIN)) {
+        try {
+            latest[key] = await latestFromMain(repo, file, pattern);
+        } catch (e) {
+            console.log(repo + ': latest version not read (' + e.message + ')');
+        }
+    }
+    return latest;
+}
+
+// Writes version / date into repos; a value that could not be read this time
+// keeps the previous one. Returns true when anything differs from previous.
+function applyLatest(repos, latest, previous) {
+    let changed = false;
+    for (const [key, info] of Object.entries(latest)) {
+        if (!repos[key]) continue;
+        const before = (previous && previous.repos && previous.repos[key]) || {};
+        if (info.version || before.version) repos[key].version = info.version || before.version;
+        if (info.date || before.date) repos[key].date = info.date || before.date;
+        if (repos[key].version !== before.version || repos[key].date !== before.date) changed = true;
+        console.log(repos[key].repo + ': latest ' + (repos[key].version || '-') + ' on ' + (repos[key].date || '-'));
+    }
+    return changed;
+}
+
+// Newest included release from the first page only (GitHub lists the newest
+// first), so a versions-only run does not read every page of releases.
+async function newestRelease(project) {
+    const res = await fetch('https://api.github.com/repos/' + project.repo + '/releases?per_page=30', { headers: apiHeaders() });
+    if (!res.ok) throw new Error('GitHub API answered ' + res.status);
+    const batch = await res.json();
+    if (!Array.isArray(batch)) throw new Error('unexpected GitHub API answer');
+    let newest = null;
+    for (const rel of batch) {
+        if (!project.includeRelease(rel)) continue;
+        if (rel.published_at && (!newest || rel.published_at > newest.published_at)) newest = rel;
+    }
+    return newest;
+}
+
+// A later run of the same Athens day: only the projects' version and date may
+// change. Counts, stars, "updated" and the Android numbers stay as they are,
+// and the file is written only when a version or date changed.
+async function versionsOnly(previous) {
+    const latest = {};
+    for (const [key, project] of Object.entries(PROJECTS)) {
+        try {
+            const rel = await newestRelease(project);
+            if (rel) latest[key] = versionOf(key, rel);
+        } catch (e) {
+            console.log(project.repo + ': latest version not read (' + e.message + ')');
+        }
+    }
+    Object.assign(latest, await latestFromMainAll());
+    const data = JSON.parse(JSON.stringify(previous));
+    data.repos = data.repos || {};
+    if (!applyLatest(data.repos, latest, previous)) {
+        console.log('Counts already updated today (' + previous.updated + ') and no new version, nothing to do');
+        return;
+    }
+    fs.writeFileSync(OUTPUT, JSON.stringify(data, null, 2) + '\n');
+    console.log('downloads.json: new version or date written, counts kept from ' + previous.updated);
+}
+
 async function main() {
     let previous = null;
     try {
@@ -207,10 +281,12 @@ async function main() {
     // Athens date, YYYY-MM-DD
     const updated = athensDate(new Date());
 
-    // The workflow is scheduled several times a day because GitHub often drops
-    // scheduled runs; only the first run of each Athens day updates the numbers.
+    // The workflow is scheduled every 4 hours. Download counts, stars and the
+    // Android numbers change once per Athens day (the first run of the day);
+    // the later runs only bring in a new version or date of a project, so a
+    // release shows on the cards the same day (Chris 2026-12-26).
     if (process.env.SKIP_IF_TODAY === '1' && previous && previous.updated === updated) {
-        console.log('downloads.json already updated today (' + updated + '), nothing to do');
+        await versionsOnly(previous);
         return;
     }
 
@@ -218,10 +294,7 @@ async function main() {
     const latest = {};
     for (const [key, project] of Object.entries(PROJECTS)) {
         const result = await countDownloads(project);
-        if (result.newest) {
-            latest[key] = { date: athensDate(new Date(result.newest.published_at)) };
-            if (key === 'nulljsfx') latest[key].version = result.newest.tag_name;
-        }
+        if (result.newest) latest[key] = versionOf(key, result.newest);
         const before = previous && previous.projects && previous.projects[key]
             ? previous.projects[key].downloads
             : 0;
@@ -241,22 +314,9 @@ async function main() {
         source: 'GitHub Releases (asset download_count)',
         projects
     };
-    for (const [key, [repo, file, pattern]] of Object.entries(FROM_MAIN)) {
-        try {
-            latest[key] = await latestFromMain(repo, file, pattern);
-        } catch (e) {
-            console.log(repo + ': latest version not read (' + e.message + ')');
-        }
-    }
+    Object.assign(latest, await latestFromMainAll());
     const repos = await repoStats(previous);
-    for (const [key, info] of Object.entries(latest)) {
-        if (!repos[key]) continue;
-        // a value that could not be read this time keeps the previous one
-        const before = (previous && previous.repos && previous.repos[key]) || {};
-        if (info.version || before.version) repos[key].version = info.version || before.version;
-        if (info.date || before.date) repos[key].date = info.date || before.date;
-        console.log(repos[key].repo + ': latest ' + (repos[key].version || '-') + ' on ' + (repos[key].date || '-'));
-    }
+    applyLatest(repos, latest, previous);
     if (Object.keys(repos).length) data.repos = repos;
     const droid = await android(previous);
     if (droid) {
