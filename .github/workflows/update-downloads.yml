@@ -3,7 +3,8 @@ name: Update download counts
 on:
   schedule:
     # Every 4 hours: GitHub often drops scheduled runs, so one daily tick is not
-    # enough. Only the first run of each Athens day changes downloads.json.
+    # enough. The first run of each Athens day updates the counts; the later
+    # runs only bring in a new project version or date (if there is one).
     - cron: '17 */4 * * *'
   workflow_dispatch:
 
