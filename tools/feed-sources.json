@@ -52,6 +52,17 @@
       "since": "2026-12-25T17:45:00Z",
       "link": "https://waymarked.site",
       "template": "{title}. {link}"
+    },
+    {
+      "id": "noxpress",
+      "name": "Noxpress",
+      "url": "https://noxpress.tech/whatsnew/el.xml",
+      "tags": [
+        "🌙"
+      ],
+      "since": "2026-12-26T00:00:00Z",
+      "link": "https://noxpress.tech",
+      "template": "{title}. {link}"
     }
   ],
   "notAdded": {
