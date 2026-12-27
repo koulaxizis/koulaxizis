@@ -46,15 +46,25 @@ def token():
     if TOKEN:
         return TOKEN
     need = ["DROPBOX_APP_KEY", "DROPBOX_APP_SECRET", "DROPBOX_REFRESH_TOKEN"]
-    missing = [n for n in need if not os.environ.get(n)]
+    # Pasted secrets often carry a trailing newline or spaces; Dropbox then answers invalid_grant.
+    env = {n: os.environ.get(n, "").strip() for n in need}
+    missing = [n for n in need if not env[n]]
     if missing:
         sys.exit("missing environment variables: " + ", ".join(missing))
     body = urllib.parse.urlencode({
-        "grant_type": "refresh_token", "refresh_token": os.environ["DROPBOX_REFRESH_TOKEN"],
-        "client_id": os.environ["DROPBOX_APP_KEY"], "client_secret": os.environ["DROPBOX_APP_SECRET"],
+        "grant_type": "refresh_token", "refresh_token": env["DROPBOX_REFRESH_TOKEN"],
+        "client_id": env["DROPBOX_APP_KEY"], "client_secret": env["DROPBOX_APP_SECRET"],
     }).encode()
-    TOKEN = http("https://api.dropboxapi.com/oauth2/token", body,
-                 {"Content-Type": "application/x-www-form-urlencoded"})["access_token"]
+    try:
+        TOKEN = http("https://api.dropboxapi.com/oauth2/token", body,
+                     {"Content-Type": "application/x-www-form-urlencoded"})["access_token"]
+    except RuntimeError as e:
+        if "invalid_grant" in str(e):
+            sys.exit("Dropbox refused DROPBOX_REFRESH_TOKEN (invalid_grant): it is mistyped, revoked, "
+                     "or was made with another app than DROPBOX_APP_KEY. Make a new one with this app.")
+        if "invalid_client" in str(e):
+            sys.exit("Dropbox refused DROPBOX_APP_KEY / DROPBOX_APP_SECRET (invalid_client).")
+        raise
     return TOKEN
 
 
