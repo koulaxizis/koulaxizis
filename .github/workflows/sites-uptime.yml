@@ -44,7 +44,7 @@ jobs:
             echo "Secret OROS_WEBHOOK_URL is not set: nothing sent."
             exit 0
           fi
-          jq -n --arg text "[Koulaxizis] Δοκιμή: ο ημερήσιος έλεγχος των sites μπορεί να σε ειδοποιεί. Όλα καλά, καμία ενέργεια." '{text: $text}' > webhook.json
+          jq -n --arg text "[Koulaxizis] Πρόβλημα σε site: ΔΟΚΙΜΗ, όλα καλά. Σβήσε την εργασία που άνοιξε." '{text: $text}' > webhook.json
           if curl -sf -o /dev/null --max-time 20 -X POST -H "Content-Type: application/json" --data @webhook.json "$OROS_WEBHOOK_URL"; then
             echo "Secret is set; orOS accepted the test message."
           else
