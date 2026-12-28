@@ -5,8 +5,16 @@
     <link>https://koulaxizis.gr</link>
     <description>Τελευταίες ενημερώσεις από τον Χρήστο Κουλαξίζη</description>
     <language>el-gr</language>
-    <lastBuildDate>Mon, 28 Dec 2026 14:13:01 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 20:38:43 GMT</lastBuildDate>
     <atom:link href="https://koulaxizis.gr/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>orOS 11.44–11.45: το Dashboard παίρνει κάρτες γραφείου: επισκόπηση των projects,...</title>
+      <description>orOS 11.44–11.45: το Dashboard παίρνει κάρτες γραφείου: επισκόπηση των projects, μία ουρά με ό,τι σε περιμένει, ταχυδρομείο με τα inbox κάθε project, δημαρχείο με τον φόρτο της εβδομάδας και κοινό σημειωματάριο. Το Studio ακολουθεί το NULL JSFX 4.8. https://useoros.online</description>
+      <link>https://koulaxizis.gr/#updates</link>
+      <guid isPermaLink="false">https://koulaxizis.gr/update/2026-12-27T23%3A17%3A00|orOS%2011.44%E2%80%9311.45%3A%20%CF%84%CE%BF%20Dashboard%20%CF%80%CE%B1%CE%AF%CF%81%CE%BD%CE%B5%CE%B9%20%CE%BA%CE%AC%CF%81%CF%84%CE%B5%CF%82%20%CE%B3%CF%81%CE%B1%CF%86%CE%B5%CE%AF%CE%BF%CF%85%3A%20%CE%B5%CF%80%CE%B9%CF%83%CE%BA%CF%8C%CF%80%CE%B7%CF%83%CE%B7%20%CF%84%CF%89%CE%BD%20projects%2C%20%CE%BC%CE%AF%CE%B1%20%CE%BF%CF%85%CF%81%CE%AC%20%CE%BC%CE%B5%20%CF%8C%2C%CF%84%CE%B9%20%CF%83%CE%B5%20%CF%80%CE%B5%CF%81%CE%B9%CE%BC%CE%AD%CE%BD%CE%B5%CE%B9%2C%20%CF%84%CE%B1%CF%87%CF%85%CE%B4%CF%81%CE%BF%CE%BC%CE%B5%CE%AF%CE%BF%20%CE%BC%CE%B5%20%CF%84%CE%B1%20inbox%20%CE%BA%CE%AC%CE%B8%CE%B5%20project%2C%20%CE%B4%CE%B7%CE%BC%CE%B1%CF%81%CF%87%CE%B5%CE%AF%CE%BF%20%CE%BC%CE%B5%20%CF%84%CE%BF%CE%BD%20%CF%86%CF%8C%CF%81%CF%84%CE%BF%20%CF%84%CE%B7%CF%82%20%CE%B5%CE%B2%CE%B4%CE%BF%CE%BC%CE%AC%CE%B4%CE%B1%CF%82%20%CE%BA%CE%B1%CE%B9%20%CE%BA%CE%BF%CE%B9%CE%BD%CF%8C%20%CF%83%CE%B7%CE%BC%CE%B5%CE%B9%CF%89%CE%BC%CE%B1%CF%84%CE%AC%CF%81%CE%B9%CE%BF.%20%CE%A4%CE%BF%20Studio%20%CE%B1%CE%BA%CE%BF%CE%BB%CE%BF%CF%85%CE%B8%CE%B5%CE%AF%20%CF%84%CE%BF%20NULL%20JSFX%204.8.%20https%3A%2F%2Fuseoros.online</guid>
+      <pubDate>Sun, 27 Dec 2026 23:17:00 GMT</pubDate>
+      <category>⛰️</category>
+    </item>
     <item>
       <title>Noxpress: νέα έκδοση Revenue Splitter 1.30.0 (καταμερισμός εσόδων ανά δικαιούχο,...</title>
       <description>Noxpress: νέα έκδοση Revenue Splitter 1.30.0 (καταμερισμός εσόδων ανά δικαιούχο, ΦΠΑ, ledger και portal δικαιούχων). https://noxpress.tech/el/#revenue-splitter</description>
@@ -238,14 +246,6 @@
       <link>https://koulaxizis.gr/#updates</link>
       <guid isPermaLink="false">https://koulaxizis.gr/update/2026-12-26T00%3A34%3A46|orOS%20Drive%200.13%3A%20%CF%83%CF%85%CE%B3%CF%87%CF%81%CE%BF%CE%BD%CE%AF%CE%B6%CE%BF%CE%BD%CF%84%CE%B1%CE%B9%20%CE%BA%CE%B1%CE%B9%20%CE%BF%CE%B9%20%CF%86%CE%AC%CE%BA%CE%B5%CE%BB%CE%BF%CE%B9%2C%20%CE%BF%CE%B9%20%CE%B1%CE%BB%CE%BB%CE%B1%CE%B3%CE%AD%CF%82%20%CE%B1%CF%80%CF%8C%20%CF%84%CE%BF%20orOS%20%CF%86%CF%84%CE%AC%CE%BD%CE%BF%CF%85%CE%BD%20%CF%83%CE%B5%20%CE%BC%CE%B9%CF%83%CF%8C%20%CE%BB%CE%B5%CF%80%CF%84%CF%8C%2C%20%CE%BF%CE%B9%20%CE%B2%CE%B9%CE%B2%CE%BB%CE%B9%CE%BF%CE%B8%CE%AE%CE%BA%CE%B5%CF%82%20%CE%BC%CE%AD%CE%BD%CE%BF%CF%85%CE%BD%20%CE%B5%CE%BA%CF%84%CF%8C%CF%82.%20orOS%20USB%20beta.21%3A%20%CF%84%CE%BF%20%CE%9A%CE%AD%CE%BD%CF%84%CF%81%CE%BF%20%CE%BB%CE%BF%CE%B3%CE%B9%CF%83%CE%BC%CE%B9%CE%BA%CE%BF%CF%8D%20%CE%BB%CE%AD%CE%B5%CE%B9%20%CF%84%CE%BF%20%CF%80%CF%81%CE%B1%CE%B3%CE%BC%CE%B1%CF%84%CE%B9%CE%BA%CF%8C%20%CE%BC%CE%AD%CE%B3%CE%B5%CE%B8%CE%BF%CF%82%20%CF%80%CF%81%CE%B9%CE%BD%20%CF%84%CE%B7%CE%BD%20%CE%B5%CE%B3%CE%BA%CE%B1%CF%84%CE%AC%CF%83%CF%84%CE%B1%CF%83%CE%B7%2C%20%CE%BA%CE%B1%CE%B9%20%CE%BF%CF%81%CE%B8%CE%BF%CE%B3%CF%81%CE%B1%CF%86%CE%AF%CE%B1%20%CF%83%CF%84%CE%BF%CE%BD%20browser.%20https%3A%2F%2Fuseoros.online</guid>
       <pubDate>Sat, 26 Dec 2026 00:34:46 GMT</pubDate>
-      <category>⛰️</category>
-    </item>
-    <item>
-      <title>orOS 10.98: τα widgets της επιφάνειας εργασίας έχουν τώρα τρία μεγέθη, μεγάλο ρο...</title>
-      <description>orOS 10.98: τα widgets της επιφάνειας εργασίας έχουν τώρα τρία μεγέθη, μεγάλο ρολόι και καιρό για τις επόμενες ώρες. Νέες κάρτες: χρόνος οθόνης με χρονόμετρο εστίασης και «Εμφάνιση», που αλλάζει skin, ταπετσαρία και εικονίδια μαζί με ένα πάτημα. https://useoros.online</description>
-      <link>https://koulaxizis.gr/#updates</link>
-      <guid isPermaLink="false">https://koulaxizis.gr/update/2026-12-25T21%3A34%3A55|orOS%2010.98%3A%20%CF%84%CE%B1%20widgets%20%CF%84%CE%B7%CF%82%20%CE%B5%CF%80%CE%B9%CF%86%CE%AC%CE%BD%CE%B5%CE%B9%CE%B1%CF%82%20%CE%B5%CF%81%CE%B3%CE%B1%CF%83%CE%AF%CE%B1%CF%82%20%CE%AD%CF%87%CE%BF%CF%85%CE%BD%20%CF%84%CF%8E%CF%81%CE%B1%20%CF%84%CF%81%CE%AF%CE%B1%20%CE%BC%CE%B5%CE%B3%CE%AD%CE%B8%CE%B7%2C%20%CE%BC%CE%B5%CE%B3%CE%AC%CE%BB%CE%BF%20%CF%81%CE%BF%CE%BB%CF%8C%CE%B9%20%CE%BA%CE%B1%CE%B9%20%CE%BA%CE%B1%CE%B9%CF%81%CF%8C%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%B9%CF%82%20%CE%B5%CF%80%CF%8C%CE%BC%CE%B5%CE%BD%CE%B5%CF%82%20%CF%8E%CF%81%CE%B5%CF%82.%20%CE%9D%CE%AD%CE%B5%CF%82%20%CE%BA%CE%AC%CF%81%CF%84%CE%B5%CF%82%3A%20%CF%87%CF%81%CF%8C%CE%BD%CE%BF%CF%82%20%CE%BF%CE%B8%CF%8C%CE%BD%CE%B7%CF%82%20%CE%BC%CE%B5%20%CF%87%CF%81%CE%BF%CE%BD%CF%8C%CE%BC%CE%B5%CF%84%CF%81%CE%BF%20%CE%B5%CF%83%CF%84%CE%AF%CE%B1%CF%83%CE%B7%CF%82%20%CE%BA%CE%B1%CE%B9%20%C2%AB%CE%95%CE%BC%CF%86%CE%AC%CE%BD%CE%B9%CF%83%CE%B7%C2%BB%2C%20%CF%80%CE%BF%CF%85%20%CE%B1%CE%BB%CE%BB%CE%AC%CE%B6%CE%B5%CE%B9%20skin%2C%20%CF%84%CE%B1%CF%80%CE%B5%CF%84%CF%83%CE%B1%CF%81%CE%AF%CE%B1%20%CE%BA%CE%B1%CE%B9%20%CE%B5%CE%B9%CE%BA%CE%BF%CE%BD%CE%AF%CE%B4%CE%B9%CE%B1%20%CE%BC%CE%B1%CE%B6%CE%AF%20%CE%BC%CE%B5%20%CE%AD%CE%BD%CE%B1%20%CF%80%CE%AC%CF%84%CE%B7%CE%BC%CE%B1.%20https%3A%2F%2Fuseoros.online</guid>
-      <pubDate>Fri, 25 Dec 2026 21:34:55 GMT</pubDate>
       <category>⛰️</category>
     </item>
   </channel>
