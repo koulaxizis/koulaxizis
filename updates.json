@@ -1,6 +1,14 @@
 {
   "updates": [
     {
+      "date": "2026-12-27T23:17:00",
+      "displayDate": "27 Δεκεμβρίου 2026, 23:17",
+      "content": "orOS 11.44–11.45: το Dashboard παίρνει κάρτες γραφείου: επισκόπηση των projects, μία ουρά με ό,τι σε περιμένει, ταχυδρομείο με τα inbox κάθε project, δημαρχείο με τον φόρτο της εβδομάδας και κοινό σημειωματάριο. Το Studio ακολουθεί το NULL JSFX 4.8. https://useoros.online",
+      "tags": [
+        "⛰️"
+      ]
+    },
+    {
       "date": "2026-12-27T21:03:09",
       "displayDate": "27 Δεκεμβρίου 2026, 21:03",
       "content": "Noxpress: νέα έκδοση Revenue Splitter 1.30.0 (καταμερισμός εσόδων ανά δικαιούχο, ΦΠΑ, ledger και portal δικαιούχων). https://noxpress.tech/el/#revenue-splitter",
